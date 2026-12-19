@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silentwing-eval"
+version = "0.2.0"
+description = "Evaluate full-sequence detection error and the ambiguity left by local observations"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.6"]
+
+[project.urls]
+Repository = "https://github.com/hxh2002/Silent-Wing"
+
+[project.scripts]
+silentwing = "silentwing.__main__:main"
+
+[tool.setuptools]
+packages = ["silentwing"]
+package-dir = {"" = "src"}
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100

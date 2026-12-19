@@ -1,0 +1,104 @@
+{
+  "assumptions": [
+    "public_fixed_signal_in_nominal_noise_units",
+    "conditionally_iid_complex_gaussian_samples",
+    "same_hidden_partition_law_under_both_hypotheses",
+    "independent_loguniform_variances_per_contiguous_block",
+    "iid_background_missions_and_prespecified_parameters",
+    "external_counts_not_audited_against_rows"
+  ],
+  "request": {
+    "alpha": 0.05,
+    "analysis": "counts",
+    "hi": 1.9952623149688795,
+    "lo": 0.5011872336272722,
+    "m": 10000000,
+    "model": "complex-gaussian/loguniform-path-v1",
+    "signal": [
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005
+    ],
+    "summary": {
+      "hits": 4663,
+      "n": 10000,
+      "rule_sha256": "c5940fd278a766f78d9a20330bd8f0b55734947903b2c4082c9594826107d4e3"
+    },
+    "target": 0.99
+  },
+  "request_sha256": "4668dba62c8d24b89c23a3fe5038531f424a30a658033c83de03d2394117333a",
+  "result": {
+    "alpha": 0.05,
+    "decision": "fail",
+    "finite": [
+      0.44468382668594375,
+      0.5661037673875341
+    ],
+    "hits": 4663,
+    "limit": [
+      0.44468382668594375,
+      0.5661037673875341
+    ],
+    "n": 10000,
+    "p0_interval": [
+      0.4564834778682158,
+      0.47613615896891504
+    ],
+    "quantity": "optimal_error_sum",
+    "slack": {
+      "alternative": 0.08996760841861905,
+      "edges": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "null": 0.011799651182272044,
+      "thresholds": [
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796,
+        0.0011261196611513796
+      ],
+      "total": 0.10176725960089109
+    }
+  },
+  "schema": "silentwing-report-v1",
+  "sha256": "6af221439f140d81df9d07d94d9a26c2bbc0757ddbc6533e08334bb69e265c47",
+  "version": "0.2.0"
+}

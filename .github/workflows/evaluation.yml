@@ -1,0 +1,32 @@
+name: Evaluation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          silentwing evaluate examples/pass.json --brief
+          silentwing evaluate examples/window15.json --out window.json
+          silentwing verify window.json
+          silentwing summarize examples/background.json --background examples/synthetic.csv --out counts.json
+          silentwing evaluate counts.json --out report.json
+          silentwing verify report.json
+          silentwing evaluate examples/partial.json --background examples/partial.csv --out partial.json
+          silentwing verify partial.json --background examples/partial.csv
+          python -S research/check_proof.py
+      - if: matrix.python == '3.11'
+        run: |
+          python research/validate.py
+          python research/benchmark.py
+          python -S research/check_proof.py

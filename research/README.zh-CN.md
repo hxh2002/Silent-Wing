@@ -1,0 +1,42 @@
+# 复现实验
+
+[Silent-Wing](../README.zh-CN.md) · [English](README.md) · [模型与证明](PROOFS.zh-CN.md)
+
+## 局部观测会遗漏多少信息？
+
+16 个时隙的信号增量在 0.0005 和 0.005 之间交替，背景方差位于标称功率上下 3 dB 范围内。两种方案各提供八份 15 槽的总体联合分布，每份分别缺少一个位置。
+
+| 各份分布缺少的槽号 | 秩 | 极限最坏差值 | 每槽一千万个样本时的解析区间 |
+|---|---:|---:|---:|
+| [1 至 8](results/cluster.report.json) | 32,640 | 0.117313 | [0.09045, 0.17948] |
+| [1、3、…、15](results/spread.report.json) | 32,640 | 0.007332 | [0, 0.06950] |
+
+![缺失位置、见证边与有限样本区间](results/panels.png)
+
+两种方案的极限最坏差值相差 16 倍。这个比值衡量无法拼回完整记录时，局部分布对整段评分的约束强度，与吞吐量无关。
+
+## 用背景记录校准评分
+
+只有开头和结尾的两对相邻时隙可能共享组内背景方差。机制甲中，两对同时共享或同时重抽，各占一半。机制乙中，随机选一对共享，另一对重抽。两种机制在每个连续 15 槽窗口中的分布完全相同。
+
+每种机制生成一万条独立背景任务，分别计算整段评分的 95% 置信区间。缺槽实验在同一批任务中每行删去一槽。
+
+| 机制 | 完整记录 | 缺槽记录 |
+|---|---:|---:|
+| 甲 | [0.44468, 0.56611](results/high.report.json) | [0.43182, 0.57220](results/partial-high.report.json) |
+| 乙 | [0, 0.10398](results/low.report.json) | [0, 0.12748](results/partial-low.report.json) |
+
+[窗口对比](results/history.png) · [校准与独立性检验](results/experiment.json) · [线性规划](results/validation.json)
+
+## 从项目根目录运行
+
+```sh
+python -S research/check_proof.py
+python -m pip install ".[plots]"
+python -m unittest discover -s tests
+python research/validate.py
+python research/benchmark.py
+python research/plot.py
+```
+
+第一条命令仅用标准库复核 36 份离散证书。验证脚本求解 462 组小规模线性规划。基准脚本重新生成示例 CSV 和报告。绘图需要 Matplotlib。

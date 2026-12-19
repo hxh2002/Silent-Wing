@@ -1,0 +1,1580 @@
+[
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 1,
+    "dimension": 1,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.9385059395574799,
+      0.9385059395574799
+    ],
+    "finite": [
+      0.9093835019613348,
+      1.0
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 0,
+      "normalized": "1",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1
+      ],
+      "high": {
+        "0": "1"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.029122437596145113,
+      "high_lower": 0.9385059395574799,
+      "separation": 0.9093835019613348,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 2,
+    "dimension": 121,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.8211926971127949,
+      0.8211926971127949
+    ],
+    "finite": [
+      0.7920702595166498,
+      0.8833531826000226
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 1,
+      "normalized": "7/8",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        8
+      ],
+      "high": {
+        "0": "7/8",
+        "8": "1/8"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.029122437596145113,
+      "high_lower": 0.8211926971127949,
+      "separation": 0.7920702595166498,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 3,
+    "dimension": 121,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.8211926971127949,
+      0.8211926971127949
+    ],
+    "finite": [
+      0.7920702595166498,
+      0.8833531826000226
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 1,
+      "normalized": "7/8",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        8
+      ],
+      "high": {
+        "0": "7/8",
+        "8": "1/8"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.029122437596145113,
+      "high_lower": 0.8211926971127949,
+      "separation": 0.7920702595166498,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 4,
+    "dimension": 1941,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.5631035637344879,
+      0.5631035637344879
+    ],
+    "finite": [
+      0.5314203417113244,
+      0.6252640492217156
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 2,
+      "normalized": "3/5",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        4,
+        8
+      ],
+      "high": {
+        "0": "3/5",
+        "4": "2/5"
+      },
+      "low": {
+        "1": "32/35",
+        "8": "3/35"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.03168322202316356,
+      "high_lower": 0.5631035637344879,
+      "separation": 0.5314203417113244,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 5,
+    "dimension": 1941,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.5631035637344879,
+      0.5631035637344879
+    ],
+    "finite": [
+      0.5314203417113244,
+      0.6252640492217156
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 2,
+      "normalized": "3/5",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        4,
+        8
+      ],
+      "high": {
+        "0": "3/5",
+        "4": "2/5"
+      },
+      "low": {
+        "1": "32/35",
+        "8": "3/35"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.03168322202316356,
+      "high_lower": 0.5631035637344879,
+      "separation": 0.5314203417113244,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 6,
+    "dimension": 9949,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.32847707884511795,
+      0.32847707884511795
+    ],
+    "finite": [
+      0.2933794775859298,
+      0.39063756433234575
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 3,
+      "normalized": "7/20",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "high": {
+        "0": "7/20",
+        "3": "14/25",
+        "8": "9/100"
+      },
+      "low": {
+        "1": "18/25",
+        "6": "7/25"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.035097601259188135,
+      "high_lower": 0.32847707884511795,
+      "separation": 0.2933794775859298,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 7,
+    "dimension": 9949,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.32847707884511795,
+      0.32847707884511795
+    ],
+    "finite": [
+      0.2933794775859298,
+      0.39063756433234575
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 3,
+      "normalized": "7/20",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "high": {
+        "0": "7/20",
+        "3": "14/25",
+        "8": "9/100"
+      },
+      "low": {
+        "1": "18/25",
+        "6": "7/25"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.035097601259188135,
+      "high_lower": 0.32847707884511795,
+      "separation": 0.2933794775859298,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 8,
+    "dimension": 22819,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.17237864195953712,
+      0.17237864195953712
+    ],
+    "finite": [
+      0.1377688091626382,
+      0.2345391274467649
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 4,
+      "normalized": "9/49",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "high": {
+        "0": "9/49",
+        "2": "24/35",
+        "7": "32/245"
+      },
+      "low": {
+        "1": "32/49",
+        "4": "2/7",
+        "8": "3/49"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.034609832796898915,
+      "high_lower": 0.17237864195953712,
+      "separation": 0.1377688091626382,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 9,
+    "dimension": 22819,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.17237864195953712,
+      0.17237864195953712
+    ],
+    "finite": [
+      0.1377688091626382,
+      0.2345391274467649
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 4,
+      "normalized": "9/49",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "high": {
+        "0": "9/49",
+        "2": "24/35",
+        "7": "32/245"
+      },
+      "low": {
+        "1": "32/49",
+        "4": "2/7",
+        "8": "3/49"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.034609832796898915,
+      "high_lower": 0.17237864195953712,
+      "separation": 0.1377688091626382,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 10,
+    "dimension": 30827,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.07332077652792811,
+      0.07332077652792811
+    ],
+    "finite": [
+      0.035662390841721535,
+      0.13548126201515587
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 5,
+      "normalized": "5/64",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "high": {
+        "0": "5/64",
+        "2": "21/32",
+        "6": "7/32",
+        "8": "3/64"
+      },
+      "low": {
+        "1": "3/8",
+        "3": "7/16",
+        "7": "3/16"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.03765838568620657,
+      "high_lower": 0.07332077652792811,
+      "separation": 0.035662390841721535,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 11,
+    "dimension": 30827,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.07332077652792811,
+      0.07332077652792811
+    ],
+    "finite": [
+      0.035662390841721535,
+      0.13548126201515587
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 5,
+      "normalized": "5/64",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "high": {
+        "0": "5/64",
+        "2": "21/32",
+        "6": "7/32",
+        "8": "3/64"
+      },
+      "low": {
+        "1": "3/8",
+        "3": "7/16",
+        "7": "3/16"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.03765838568620657,
+      "high_lower": 0.07332077652792811,
+      "separation": 0.035662390841721535,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 12,
+    "dimension": 32647,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.026814455415927994,
+      0.026814455415927994
+    ],
+    "finite": [
+      0.0,
+      0.08897494090315577
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 6,
+      "normalized": "1/35",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "high": {
+        "0": "1/35",
+        "2": "12/25",
+        "4": "2/5",
+        "7": "16/175"
+      },
+      "low": {
+        "1": "32/175",
+        "3": "16/25",
+        "6": "4/25",
+        "8": "3/175"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.038511980495212726,
+      "high_lower": 0.026814455415927994,
+      "separation": 0.0,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 13,
+    "dimension": 32647,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.026814455415927994,
+      0.026814455415927994
+    ],
+    "finite": [
+      0.0,
+      0.08897494090315577
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 6,
+      "normalized": "1/35",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "high": {
+        "0": "1/35",
+        "2": "12/25",
+        "4": "2/5",
+        "7": "16/175"
+      },
+      "low": {
+        "1": "32/175",
+        "3": "16/25",
+        "6": "4/25",
+        "8": "3/175"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.038511980495212726,
+      "high_lower": 0.026814455415927994,
+      "separation": 0.0,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 14,
+    "dimension": 32767,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.007332077652792811,
+      0.007332077652792811
+    ],
+    "finite": [
+      0.0,
+      0.06949256314002059
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 7,
+      "normalized": "1/128",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "high": {
+        "0": "1/128",
+        "2": "7/32",
+        "4": "35/64",
+        "6": "7/32",
+        "8": "1/128"
+      },
+      "low": {
+        "1": "1/16",
+        "3": "7/16",
+        "5": "7/16",
+        "7": "1/16"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.0419263597312373,
+      "high_lower": 0.007332077652792811,
+      "separation": 0.0,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 15,
+    "dimension": 32767,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.007332077652792811,
+      0.007332077652792811
+    ],
+    "finite": [
+      0.0,
+      0.06949256314002059
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 7,
+      "normalized": "1/128",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "high": {
+        "0": "1/128",
+        "2": "7/32",
+        "4": "35/64",
+        "6": "7/32",
+        "8": "1/128"
+      },
+      "low": {
+        "1": "1/16",
+        "3": "7/16",
+        "5": "7/16",
+        "7": "1/16"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.0419263597312373,
+      "high_lower": 0.007332077652792811,
+      "separation": 0.0,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "subsets",
+    "order": 16,
+    "dimension": 32768,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.0,
+      0.0
+    ],
+    "finite": [
+      0.0,
+      0.0
+    ],
+    "kind": "identified_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 8,
+      "normalized": "0",
+      "method": "full_order"
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 1,
+    "dimension": 1,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.9385059395574799,
+      0.9385059395574799
+    ],
+    "finite": [
+      0.8979605411385977,
+      1.0
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 15,
+      "d": 0,
+      "normalized": "1",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1
+      ],
+      "high": {
+        "0": "1"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.04054539841888217,
+      "high_lower": 0.9385059395574799,
+      "separation": 0.8979605411385977,
+      "edges": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 2,
+    "dimension": 16,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.8759388769203146,
+      0.8759388769203146
+    ],
+    "finite": [
+      0.8353934785014324,
+      0.9380993624075423
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 15,
+      "d": 1,
+      "normalized": "14/15",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        15
+      ],
+      "high": {
+        "0": "14/15",
+        "15": "1/15"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.04054539841888217,
+      "high_lower": 0.8759388769203146,
+      "separation": 0.8353934785014324,
+      "edges": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 3,
+    "dimension": 30,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.8211926971127949,
+      0.8211926971127949
+    ],
+    "finite": [
+      0.7920702595166498,
+      0.8833531826000226
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 8,
+      "d": 1,
+      "normalized": "7/8",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        8
+      ],
+      "high": {
+        "0": "7/8",
+        "8": "1/8"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.029122437596145113,
+      "high_lower": 0.8211926971127949,
+      "separation": 0.7920702595166498,
+      "edges": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 4,
+    "dimension": 56,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.7508047516459839,
+      0.7508047516459839
+    ],
+    "finite": [
+      0.7265778686881547,
+      0.8129652371332117
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 5,
+      "d": 1,
+      "normalized": "4/5",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        5
+      ],
+      "high": {
+        "0": "4/5",
+        "5": "1/5"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.024226882957829238,
+      "high_lower": 0.7508047516459839,
+      "separation": 0.7265778686881547,
+      "edges": [
+        1,
+        4,
+        7,
+        10,
+        13
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 5,
+    "dimension": 104,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.7038794546681099,
+      0.7038794546681099
+    ],
+    "finite": [
+      0.6812844232563859,
+      0.7660399401553376
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 4,
+      "d": 1,
+      "normalized": "3/4",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        4
+      ],
+      "high": {
+        "0": "3/4",
+        "4": "1/4"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.022595031411723945,
+      "high_lower": 0.7038794546681099,
+      "separation": 0.6812844232563859,
+      "edges": [
+        1,
+        5,
+        9,
+        13
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 6,
+    "dimension": 192,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.6256706263716532,
+      0.6256706263716532
+    ],
+    "finite": [
+      0.6047074465060345,
+      0.6878311118588809
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 3,
+      "d": 1,
+      "normalized": "2/3",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        3
+      ],
+      "high": {
+        "0": "2/3",
+        "3": "1/3"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.02096317986561865,
+      "high_lower": 0.6256706263716532,
+      "separation": 0.6047074465060345,
+      "edges": [
+        1,
+        6,
+        11
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 7,
+    "dimension": 352,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.6256706263716532,
+      0.6256706263716532
+    ],
+    "finite": [
+      0.6047074465060345,
+      0.6878311118588809
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 3,
+      "d": 1,
+      "normalized": "2/3",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        3
+      ],
+      "high": {
+        "0": "2/3",
+        "3": "1/3"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.02096317986561865,
+      "high_lower": 0.6256706263716532,
+      "separation": 0.6047074465060345,
+      "edges": [
+        1,
+        7,
+        13
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 8,
+    "dimension": 640,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.6256706263716532,
+      0.6256706263716532
+    ],
+    "finite": [
+      0.6047074465060345,
+      0.6878311118588809
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 3,
+      "d": 1,
+      "normalized": "2/3",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        3
+      ],
+      "high": {
+        "0": "2/3",
+        "3": "1/3"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.02096317986561865,
+      "high_lower": 0.6256706263716532,
+      "separation": 0.6047074465060345,
+      "edges": [
+        1,
+        8,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 9,
+    "dimension": 1152,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.4692529697787399,
+      0.4692529697787399
+    ],
+    "finite": [
+      0.4499216414592266,
+      0.5314134552659677
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 2,
+      "d": 1,
+      "normalized": "1/2",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2
+      ],
+      "high": {
+        "0": "1/2",
+        "2": "1/2"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.01933132831951336,
+      "high_lower": 0.4692529697787399,
+      "separation": 0.4499216414592266,
+      "edges": [
+        1,
+        9
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 10,
+    "dimension": 2048,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.4692529697787399,
+      0.4692529697787399
+    ],
+    "finite": [
+      0.4499216414592266,
+      0.5314134552659677
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 2,
+      "d": 1,
+      "normalized": "1/2",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2
+      ],
+      "high": {
+        "0": "1/2",
+        "2": "1/2"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.01933132831951336,
+      "high_lower": 0.4692529697787399,
+      "separation": 0.4499216414592266,
+      "edges": [
+        1,
+        10
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 11,
+    "dimension": 3584,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.4692529697787399,
+      0.4692529697787399
+    ],
+    "finite": [
+      0.4499216414592266,
+      0.5314134552659677
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 2,
+      "d": 1,
+      "normalized": "1/2",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2
+      ],
+      "high": {
+        "0": "1/2",
+        "2": "1/2"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.01933132831951336,
+      "high_lower": 0.4692529697787399,
+      "separation": 0.4499216414592266,
+      "edges": [
+        1,
+        11
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 12,
+    "dimension": 6144,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.4692529697787399,
+      0.4692529697787399
+    ],
+    "finite": [
+      0.4499216414592266,
+      0.5314134552659677
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 2,
+      "d": 1,
+      "normalized": "1/2",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2
+      ],
+      "high": {
+        "0": "1/2",
+        "2": "1/2"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.01933132831951336,
+      "high_lower": 0.4692529697787399,
+      "separation": 0.4499216414592266,
+      "edges": [
+        1,
+        12
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 13,
+    "dimension": 10240,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.4692529697787399,
+      0.4692529697787399
+    ],
+    "finite": [
+      0.4499216414592266,
+      0.5314134552659677
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 2,
+      "d": 1,
+      "normalized": "1/2",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2
+      ],
+      "high": {
+        "0": "1/2",
+        "2": "1/2"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.01933132831951336,
+      "high_lower": 0.4692529697787399,
+      "separation": 0.4499216414592266,
+      "edges": [
+        1,
+        13
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 14,
+    "dimension": 16384,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.4692529697787399,
+      0.4692529697787399
+    ],
+    "finite": [
+      0.4499216414592266,
+      0.5314134552659677
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 2,
+      "d": 1,
+      "normalized": "1/2",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2
+      ],
+      "high": {
+        "0": "1/2",
+        "2": "1/2"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.01933132831951336,
+      "high_lower": 0.4692529697787399,
+      "separation": 0.4499216414592266,
+      "edges": [
+        1,
+        14
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 15,
+    "dimension": 24576,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.4692529697787399,
+      0.4692529697787399
+    ],
+    "finite": [
+      0.4499216414592266,
+      0.5314134552659677
+    ],
+    "kind": "sharp_limit",
+    "and_certificate": {
+      "k": 2,
+      "d": 1,
+      "normalized": "1/2",
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2
+      ],
+      "high": {
+        "0": "1/2",
+        "2": "1/2"
+      },
+      "low": {
+        "1": "1"
+      }
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425,
+    "finite_witness": {
+      "low_upper": 0.01933132831951336,
+      "high_lower": 0.4692529697787399,
+      "separation": 0.4499216414592266,
+      "edges": [
+        1,
+        15
+      ]
+    }
+  },
+  {
+    "quantity": "worst_case_gap",
+    "design": "windows",
+    "order": 16,
+    "dimension": 32768,
+    "minimum_limit_order": 16,
+    "limit": [
+      0.0,
+      0.0
+    ],
+    "finite": [
+      0.0,
+      0.0
+    ],
+    "kind": "identified_limit",
+    "and_certificate": {
+      "k": 1,
+      "d": 1,
+      "normalized": "0",
+      "method": "full_order"
+    },
+    "uniform_slack": 0.06216048548722777,
+    "slack_fraction": 0.425
+  }
+]

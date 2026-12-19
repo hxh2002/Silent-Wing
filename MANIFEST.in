@@ -1,0 +1,4 @@
+include README.md README.zh-CN.md LICENSE
+recursive-include examples *.md *.json *.csv
+recursive-include tests *.py
+recursive-include research *.md *.py *.json *.png

@@ -1,0 +1,103 @@
+{
+  "assumptions": [
+    "public_fixed_signal_in_nominal_noise_units",
+    "conditionally_iid_complex_gaussian_samples",
+    "same_hidden_partition_law_under_both_hypotheses",
+    "independent_loguniform_variances_per_contiguous_block",
+    "exact_population_marginals_for_selected_design"
+  ],
+  "request": {
+    "analysis": "panels",
+    "hi": 1.9952623149688795,
+    "lo": 0.5011872336272722,
+    "m": 10000000,
+    "model": "complex-gaussian/loguniform-path-v1",
+    "omissions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "signal": [
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005
+    ]
+  },
+  "request_sha256": "24c231bc6897c1abc073273b0efc441f9ad216e1b3cd861a46ee5caf31ce4fcc",
+  "result": {
+    "and_certificate": {
+      "d": 3,
+      "high": {
+        "0": "1/8",
+        "2": "3/4",
+        "4": "1/8"
+      },
+      "k": 4,
+      "low": {
+        "1": "1/2",
+        "3": "1/2"
+      },
+      "method": "alternating_interpolation",
+      "nodes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "normalized": "1/8"
+    },
+    "design": "panels",
+    "dimension": 32640,
+    "finite": [
+      0.09045023698793031,
+      0.17947372793191274
+    ],
+    "finite_witness": {
+      "edges": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "high_lower": 0.11731324244468498,
+      "low_upper": 0.026863005456754675,
+      "separation": 0.09045023698793031
+    },
+    "independent_omissions": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "kind": "sharp_limit",
+    "limit": [
+      0.11731324244468498,
+      0.11731324244468498
+    ],
+    "panel_count": 8,
+    "quantity": "worst_case_gap",
+    "slack_fraction": 0.425,
+    "uniform_slack": 0.06216048548722777
+  },
+  "schema": "silentwing-report-v1",
+  "sha256": "8b5d095c9f99e23ab6de4cf00ad9aabcb966047ad8502b0716f80c493a8ce94f",
+  "version": "0.2.0"
+}

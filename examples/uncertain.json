@@ -1,0 +1,14 @@
+{
+  "model": "complex-gaussian/loguniform-path-v1",
+  "signal": [
+    0.001,
+    0.002,
+    0.003
+  ],
+  "m": 100,
+  "lo": 0.5011872336272722,
+  "hi": 1.9952623149688795,
+  "analysis": "independent",
+  "reset": 0.7,
+  "target": 0.99
+}
