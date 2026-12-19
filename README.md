@@ -1,44 +1,50 @@
 # Silent-Wing
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Usage](examples/README.md) · [Experiments](research/README.md) · [Proofs](research/PROOFS.md)
 
-Evaluate how easily an observer can detect a signal across a sequence of time slots. Silent-Wing bounds the minimum sum of false alarm and miss probabilities. A higher score means the signal is harder to distinguish from background noise.
+**If every slot appears twice, can two models still give opposite verdicts on the full sequence?**
 
-## Run an evaluation
+In covert communications, some evaluations [average detection errors across slots](https://www.mdpi.com/2079-9292/15/11/2481). Others let an observer [analyze multiple slots jointly](https://doi.org/10.1109/TWC.2025.3576095).
 
-Use Python 3.9+ in a virtual environment. From the repository root, run
+The distinction matters when neighboring slots share background power. Even perfectly measured windows can leave open which changes occur **together**. Silent-Wing bounds how much that uncertainty can change the full-sequence score and reports `inconclusive` when the evidence is insufficient.
+
+## Reproduce opposite verdicts
+
+Install with `python -m pip install .` from the repository root using Python 3.9+, then run
 
 ```sh
-python -m pip install .
-silentwing evaluate examples/pass.json --brief --out pass.report.json
-silentwing verify pass.report.json
+silentwing evaluate examples/matched-pass.json --brief
+silentwing evaluate examples/matched-fail.json --brief
 ```
 
-```text
-pass  finite=[0.992098, 1.000000]  target=0.99
-```
+Three four-slot views of a six-slot task omit {1,6}, {2,3} and {4,5} respectively. The two background models give **identical joint distributions on each view**. Evaluating each complete model yields the following bounds.
 
-The entire interval exceeds the target. An interval below the target gives `fail`. A boundary case or an overlap gives `inconclusive`.
+| Background law | Full-sequence score | Target 0.50 |
+|---|---:|---|
+| Each pair shares with probability 1/3, all three together | [0.52472, 0.66465] | `pass` |
+| Exactly one randomly chosen pair shares | [0, 0.13992] | `fail` |
 
-## Choose an input
+The score is the minimum sum of false alarm and miss probabilities. Higher means harder to detect. Each slot has 50,000 conditionally independent complex samples. Collecting more independent rows of the same three views cannot resolve the ambiguity. [See the construction and assumptions](research/MASKS.md).
 
-| Available data | Start here |
+## Which observations should you keep?
+
+Each row below is a separate distribution. Dark cells mark missing slots. Both designs have the same number of distributions, dimension, observation rank and coverage at every slot. Changing which slots disappear together changes the worst possible gap in the full-sequence score.
+
+![Chain and triangle omissions with identical slot coverage, and the limiting gap ratio across copies](research/results/masks.png)
+
+For $q$ copies of this pattern, the ratio of worst limiting gaps is $(4/3)^q$. **Exponential ratios are possible for any fixed number of missing slots per view.** When a fixed fraction of slots is missing, polynomially many views cannot produce an exponential ratio. [Multi-slot results and limits](research/MASKS.md).
+
+## Use your own data
+
+| Available information | Start here |
 |---|---|
-| Known signal and background model | [Edit a JSON request](examples/pass.json) |
-| Background measurements | [Full rows](examples/README.md#full-rows) · [One missing slot](examples/README.md#one-missing-slot) |
-| Only local distributions | [Compare observation designs](examples/README.md#local-distributions) |
+| Known background law | [Edit a JSON request](examples/README.md#request) |
+| Independent background measurements | [Full rows](examples/README.md#full-rows) · [Incomplete rows](examples/README.md#incomplete-rows) |
+| Only local distributions or a sampling plan | [Compare omission patterns](examples/README.md#local-distributions) |
 
-## Python
-
-```python
-from silentwing import Mission, panels
-
-mission = Mission([0.0005, 0.005] * 8, m=10_000_000)
-for omitted in (range(1, 9), range(1, 17, 2)):
-    result = panels(mission, list(omitted))
-    print(result["limit"][0])  # 0.117313…, 0.007332…
+```sh
+silentwing evaluate examples/spaced.json --brief --out spaced.report.json
+silentwing verify spaced.report.json
 ```
 
-Each design keeps eight 15-slot distributions. Spreading the omitted positions reduces the worst gap in the limiting score by a factor of 16 for this example. [Reproduce the comparison](research/README.md).
-
-[Input and output reference](examples/README.md) · [Model and proofs](research/PROOFS.md) · [MIT](LICENSE)
+[Python API](examples/README.md#python) · [Reproduction](research/README.md) · [MIT](LICENSE)

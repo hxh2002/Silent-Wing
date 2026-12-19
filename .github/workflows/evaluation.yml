@@ -32,4 +32,5 @@ jobs:
         run: |
           python research/validate.py
           python research/benchmark.py
+          python research/multislot.py
           python -S research/check_proof.py

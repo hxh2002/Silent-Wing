@@ -130,10 +130,15 @@ def _witness_lower(model, cert, edges):
 
     from .finite import _tail, slack
 
-    k = cert["k"]
-    # Under the low law the number J of shared matching edges is positive.
-    mean_j = float(sum(int(j) * Fraction(p) for j, p in cert["low"].items()))
-    f = mean_j / k
+    if cert is None:
+        # Even versus odd parity on the selected edges.
+        f = 1.0 if len(edges) == 1 else 0.5
+        normalized = 2.0 ** (1 - len(edges))
+    else:
+        k = cert["k"]
+        mean_j = float(sum(int(j) * Fraction(p) for j, p in cert["low"].items()))
+        f = mean_j / k
+        normalized = float(Fraction(cert["normalized"]))
     margins = slack(model)
     null, miss = [], []
     for edge in edges:
@@ -146,7 +151,7 @@ def _witness_lower(model, cert, edges):
         alt_cut = min(1.0, 2 * z * (1 + min(a, b) / model.lo) / model.log_width)
         miss.append(f * alt_shared + (1 - f) * alt_cut)
     low_upper = min(1.0, max(null) + fsum(miss))
-    high_lower = prod(model.weights) * float(Fraction(cert["normalized"]))
+    high_lower = prod(model.weights) * normalized
     return {
         "low_upper": low_upper,
         "high_lower": high_lower,

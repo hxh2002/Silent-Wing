@@ -9,6 +9,7 @@ from .identification import (
     panels,
     verify_certificate,
 )
+from .masks import complete_masks, masks
 from .model import Mission
 from .protocol import MODEL, evaluate, summarize, verify
 from .protocol import VERSION as __version__
@@ -20,8 +21,10 @@ __all__ = [
     "ambiguity",
     "calibrate",
     "certificate",
+    "complete_masks",
     "dimension",
     "evaluate",
+    "masks",
     "moment",
     "needed_order",
     "panels",

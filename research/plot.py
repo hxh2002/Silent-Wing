@@ -1,6 +1,7 @@
 """Plot the comparison from already-computed cases. Optional Matplotlib dependency."""
 
 import json
+from fractions import Fraction
 from pathlib import Path
 
 import matplotlib
@@ -142,4 +143,99 @@ fig.text(
     0.59, 0.055, "Shading gives analytical bounds at m = 10,000,000", fontsize=9.4, color=slate
 )
 fig.savefig(out / "panels.png", dpi=180, facecolor="white", bbox_inches="tight", pad_inches=0.19)
+plt.close(fig)
+
+
+# Same omission count at every slot, different interactions between masks.
+
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 3.8), gridspec_kw={"width_ratios": [1, 1.24]})
+fig.subplots_adjust(left=0.04, right=0.968, top=0.83, bottom=0.23, wspace=0.28)
+a.set_title("A   Each slot is missing exactly once", loc="left")
+b.set_title("B   Ratio of worst limiting gaps", loc="left")
+a.set(xlim=(-0.35, 7.0), ylim=(-0.5, 7.75))
+a.axis("off")
+ratios = []
+for name, title, offset, color in [
+    ("chain", "Chain", 4.2, blue),
+    ("triangle", "Triangle", 0, orange),
+]:
+    record = json.loads((out / f"{name}.report.json").read_text())
+    rr = record["result"]
+    factor = Fraction(rr["components"][0]["normalized"][0])
+    ratios.append(factor)
+    a.text(
+        -0.28,
+        offset + 2.95,
+        f"{title}   ·   normalized gap  {factor}",
+        color=color,
+        weight="bold",
+        fontsize=11,
+    )
+    for i, mask in enumerate(record["request"]["omissions"][:3]):
+        a.text(-0.25, offset + 2 - i, "ABC"[i], va="center", color=slate, weight="bold")
+        for x in range(1, 7):
+            a.add_patch(
+                plt.Rectangle(
+                    (x - 0.39, offset + 2 - i - 0.37),
+                    0.78,
+                    0.74,
+                    fc=color if x in mask else "#e4ecf2",
+                    ec="none",
+                )
+            )
+            a.text(
+                x,
+                offset + 2 - i,
+                str(x),
+                ha="center",
+                va="center",
+                color="white" if x in mask else slate,
+                weight="bold" if x in mask else "normal",
+                size=9,
+            )
+fig.text(
+    0.03,
+    0.066,
+    "Rows are separate distributions. Dark cells mark missing slots.",
+    size=9,
+    color=slate,
+)
+q = np.arange(1, 21)
+y = float(ratios[1] / ratios[0]) ** q
+b.set_yscale("log")
+b.set(
+    xticks=[1, 4, 8, 12, 16, 20],
+    xlim=(0.5, 21.5),
+    ylim=(0.9, 590),
+    yticks=[1, 4, 16, 64, 256],
+    yticklabels=["1×", "4×", "16×", "64×", "256×"],
+)
+b.minorticks_off()
+b.set_axisbelow(True)
+b.grid(axis="y", lw=0.65, color="#d3dee6")
+b.plot(q, y, lw=2.2, color=ink)
+for ix in [0, 7, 15, 19]:
+    b.scatter(q[ix], y[ix], s=36, color=orange, zorder=3)
+    b.annotate(
+        f"{y[ix]:.2f}×",
+        (q[ix], y[ix]),
+        xytext=(6, -12) if ix < 19 else (-6, 1),
+        textcoords="offset points",
+        ha="left" if ix < 19 else "right",
+        color=ink,
+        size=10,
+        weight="bold",
+    )
+b.text(
+    0.045,
+    0.87,
+    r"Triangle / Chain  =  $(4/3)^q$",
+    transform=b.transAxes,
+    color=ink,
+    weight="bold",
+    size=11,
+)
+b.set_xlabel("Copies  q   ·   one retained slot separates copies", labelpad=9)
+fig.savefig(out / "masks.png", dpi=185, facecolor="white", bbox_inches="tight", pad_inches=0.20)
 plt.close(fig)

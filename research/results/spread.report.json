@@ -76,7 +76,7 @@
     "dimension": 32640,
     "finite": [
       0.0,
-      0.06949256314002059
+      0.06949256315222364
     ],
     "finite_witness": {
       "edges": [
@@ -90,7 +90,7 @@
         15
       ],
       "high_lower": 0.007332077652792811,
-      "low_upper": 0.0419263597312373,
+      "low_upper": 0.041926359731228546,
       "separation": 0.0
     },
     "independent_omissions": [
@@ -111,9 +111,9 @@
     "panel_count": 8,
     "quantity": "worst_case_gap",
     "slack_fraction": 0.425,
-    "uniform_slack": 0.06216048548722777
+    "uniform_slack": 0.06216048549943084
   },
   "schema": "silentwing-report-v1",
-  "sha256": "55e3d4e3476f1a2a75571532ee308db7834efbb81c1b630d1e3ebb6ca705bdaf",
-  "version": "0.2.0"
+  "sha256": "5a1dcc83d4519a90ab01a60998dd3262d7bb31efc37b05386e3328e05c51de9e",
+  "version": "0.3.0"
 }

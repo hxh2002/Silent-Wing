@@ -96,8 +96,18 @@ def check_partial(request, result):
     # Reconstruct weights via the recurrence, independently of the binomial tail formula.
     ids = request["omissions"]
     c = len(ids)
-    require(c >= 2 and 1 <= ids[0] <= ids[-1] <= len(request["signal"]))
-    require(all(y - x >= 2 for x, y in zip(ids, ids[1:])))
+    require(c >= 2)
+    groups = ids if isinstance(ids[0], list) else [[v] for v in ids]
+    require(
+        all(
+            len(x) == len(groups[0])
+            and x == sorted(set(x))
+            and 1 <= x[0] <= x[-1] <= len(request["signal"])
+            for x in groups
+        )
+    )
+    for i, g in enumerate(groups):
+        require(all(abs(x - y) > 1 for other in groups[:i] for x in g for y in other))
     a = [Q(x) for x in result["weights"]]
     require(len(a) == c)
     for l in range(c + 1):
@@ -111,10 +121,89 @@ def check_partial(request, result):
     require(float(estimate) == result["center"] and result["missing_radius"] == float(Q(1, 1 << c)))
 
 
+def check_masks(request, result):
+    from itertools import combinations
+
+    t = len(request["signal"])
+    require(all(a != b for a, b in zip(request["signal"], request["signal"][1:])))
+    if request["analysis"] == "complete_masks":
+        mark = request["marked"]
+        h = request["missing"]
+        size = result["group_size"]
+        require(size in (1, 2) and mark == sorted(set(mark)) and 1 <= mark[0] <= mark[-1] <= t)
+        require(1 <= h <= len(mark) < t and len(mark) % size == 0)
+        require(
+            all((v - u == 1) == (j % size != 0) for j, (u, v) in enumerate(zip(mark, mark[1:]), 1))
+        )
+        k = len(mark) // size
+        cert = result["and_certificate"]
+        check(cert)
+        require(cert["k"] == k and cert["d"] == k - (h + size - 1) // size)
+        require(result["normalized"] == [cert["normalized"]] * 2)
+        require(result["panel_count"] == comb(len(mark), h))
+        require(
+            result["dimension"]
+            == sum(comb(len(mark), i) for i in range(len(mark) - h + 1)) * 2 ** (t - len(mark) - 1)
+        )
+        return
+    masks = request["omissions"]
+    require(len(masks) == result["panel_count"])
+    require(all(m == sorted(set(m)) and 1 <= m[0] <= m[-1] <= t for m in masks))
+    if len(masks) <= 16:
+        rank = 0
+        for i in range(1, len(masks) + 1):
+            for subset in combinations(masks, i):
+                free = t - len(set().union(*subset))
+                rank += (-1) ** (i + 1) * 2 ** max(0, free - 1)
+        require(rank == result["dimension"])
+    if result["method"] == "full_rank":
+        require(t % 2 and all([i] in masks for i in range(1, t + 1)))
+        require(result["normalized"] == ["0", "0"])
+        return
+    seen = []
+    occupied = set()
+    gap = Q(2)
+    for part in result["components"]:
+        ids = part["mask_ids"]
+        seen.extend(ids)
+        rows = [masks[i - 1] for i in ids]
+        neighborhoods = [{e for e in range(1, t) if e in row or e + 1 in row} for row in rows]
+        combined = set().union(*neighborhoods)
+        require(not occupied & combined)
+        occupied.update(combined)
+        if part["method"] == "private_edges":
+            edges = part["private_edges"]
+            require(
+                len(edges) == len(rows) and all(abs(x - y) > 1 for x, y in combinations(edges, 2))
+            )
+            for j, e in enumerate(edges):
+                require(
+                    1 <= e < t
+                    and all((e in hood) == (i != j) for i, hood in enumerate(neighborhoods))
+                )
+            factor = Q(len(edges) - 1, len(edges))
+        elif part["method"] == "packing_cover":
+            packed = [neighborhoods[i - 1] for i in part["packing"]]
+            require(all(not a & b for a, b in combinations(packed, 2)))
+            edges = part["cover_edges"]
+            require(len(set(edges)) == len(edges) == len(packed) > 0 and set(edges) <= combined)
+            require(all(any((v - 1 in edges) != (v in edges) for v in row) for row in rows))
+            factor = Q(1, 2 ** (len(edges) - 1))
+        else:
+            raise ValueError("this checker supports sharp combinatorial masks only")
+        require([Q(x) for x in part["normalized"]] == [factor, factor])
+        gap *= factor / 2
+    require(sorted(seen) == list(range(1, len(masks) + 1)))
+    require(result["normalized"] == [str(gap)] * 2)
+
+
 def check_file(path):
     obj = json.loads(path.read_text())
     if isinstance(obj, dict) and obj["request"]["analysis"] == "partial_counts":
         check_partial(obj["request"], obj["result"])
+        return 1
+    if isinstance(obj, dict) and obj["request"]["analysis"] in ("masks", "complete_masks"):
+        check_masks(obj["request"], obj["result"])
         return 1
     if isinstance(obj, dict) and obj["result"].get("design") == "panels":
         check_panels(obj["request"], obj["result"])
@@ -134,5 +223,9 @@ if __name__ == "__main__":
         out / "spread.report.json",
         out / "partial-high.report.json",
         out / "partial-low.report.json",
+        *(
+            out / f"{name}.report.json"
+            for name in ("blocks", "spaced", "chain", "triangle", "complete", "partial-blocks")
+        ),
     ]
     print("Discrete certificates checked with exact fractions:", sum(check_file(p) for p in paths))

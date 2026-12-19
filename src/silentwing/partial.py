@@ -1,13 +1,13 @@
-"""Stratified calibration when a different slot is absent from each background row."""
+"""Stratified calibration when prespecified groups of slots are missing."""
 
 from fractions import Fraction
 from math import comb, fsum, log, sqrt
 
 import numpy as np
 
-from .finite import energy_array, from_event_interval, slack
-from .identification import panel_witness
-from .model import integer, probability
+from .finite import binomial, energy_array, from_event_interval, slack
+from .masks import _slots
+from .model import integer, probability, vector
 
 
 def weights(c):
@@ -21,44 +21,72 @@ def weights(c):
 
 
 def positions(model, omissions):
-    selected, _ = panel_witness(model.T, omissions)
-    if len(selected) < 2 or len(selected) != len(omissions):
-        raise ValueError("partial calibration needs at least two nonadjacent omission positions")
+    items = vector(omissions, "omissions")
+    if len(items) < 2:
+        raise ValueError("partial calibration needs at least two masks")
+    if isinstance(items[0], (tuple, list, np.ndarray)):
+        selected = [_slots(model.T, row) for row in items]
+    else:
+        selected = [(v,) for v in _slots(model.T, items)]
+    if len(set(map(len, selected))) != 1:
+        raise ValueError("partial CSV masks must have equal size")
+    if len(set(selected)) != len(selected):
+        raise ValueError("duplicate omission mask")
     return selected
 
 
-def groups(model, selected, margins):
-    """Assign each condition to exactly one group.
+def separated(selected):
+    owners = {}
+    for j, row in enumerate(selected):
+        for v in row:
+            if any(owners.get(t, j) != j for t in (v - 1, v, v + 1)):
+                return False
+            owners[v] = j
+    return True
 
-    Each potentially omitted slot owns all conditions involving it. Free
-    conditions go to the group whose marked slot is closest (ties left).
-    """
-    owner = {v: j for j, v in enumerate(selected)}
+
+def groups(model, selected, margins):
+    """A mask owns all conditions it can hide. Ties go to the leftmost slot."""
+    owner = {v: j for j, row in enumerate(selected) for v in row}
+
+    def nearest(x):
+        return owner[min(owner, key=lambda v: (abs(v - x), v))]
+
     slots = [[] for _ in selected]
     edges = [[] for _ in selected]
     for v in range(1, model.T + 1):
-        j = min(range(len(selected)), key=lambda i: abs(v - selected[i]))
-        slots[j].append(v)
+        slots[nearest(v)].append(v)
     for e, a in zip(margins.edges, margins.thresholds):
-        j = owner.get(e, owner.get(e + 1))
-        if j is None:
-            j = min(range(len(selected)), key=lambda i: abs(e + 0.5 - selected[i]))
-        edges[j].append((e, a))
+        edges[nearest(e + 0.5)].append((e, a))
     return list(zip(slots, edges))
 
 
 def histograms(model, omissions, background):
-    """Columns are omitted slot ID and the remaining T-1 slot energies in order."""
+    """Each row has h sorted omitted slot IDs then T-h observed energies."""
     y = energy_array(background, model.T)
     selected = positions(model, omissions)
-    if set(y[:, 0]) != set(selected):
+    h = len(selected[0])
+    if set(map(tuple, y[:, :h])) != set(selected):
         raise ValueError("partial CSV must contain exactly the requested omission strata")
-    partition = groups(model, selected, slack(model))
+    margins = slack(model)
+    partition = groups(model, selected, margins) if separated(selected) else None
     hist = []
-    for j, v in enumerate(selected):
-        obs = y[y[:, 0] == v, 1:]
-        # Insert NaN at the missing position. No other group may reference it.
-        row = np.insert(obs, v - 1, np.nan, axis=1)
+    for j, mask in enumerate(selected):
+        obs = y[(y[:, :h] == mask).all(axis=1), h:]
+        row = np.full((len(obs), model.T), np.nan)
+        kept = np.ones(model.T, dtype=bool)
+        kept[np.array(mask) - 1] = False
+        row[:, kept] = obs
+        if partition is None:
+            passed = np.ones(len(row), dtype=bool)
+            if max(model.signal) > 0:
+                passed = (obs >= model.lo + np.array(model.signal)[kept]).all(axis=1)
+                for e, a in zip(margins.edges, margins.thresholds):
+                    if kept[e - 1] and kept[e]:
+                        passed &= np.abs(np.log(row[:, e - 1]) - np.log(row[:, e])) > a
+            hits = int(passed.sum())
+            hist.append([hits, len(row) - hits])
+            continue
         fails = np.zeros(len(row), dtype=int)
         if max(model.signal) > 0:
             for i, (slots, edges) in enumerate(partition):
@@ -74,12 +102,45 @@ def histograms(model, omissions, background):
     return hist
 
 
+def _visible_bounds(model, selected, hist, alpha):
+    """Bonferroni intervals for each view's observable part of the event."""
+    intervals = []
+    sizes = []
+    for pair in hist:
+        if not isinstance(pair, list) or len(pair) != 2:
+            raise ValueError("expected pass and miss counts per view")
+        hits, misses = [integer(x, "frequency", 0) for x in pair]
+        n = integer(hits + misses, "stratum size")
+        sizes.append(n)
+        intervals.append(binomial(hits, n, alpha / len(selected)))
+    missing = list(map(set, selected))
+    unseen_slots = sorted(set.intersection(*missing))
+    unseen_edges = [e for e in slack(model).edges if all(e in r or e + 1 in r for r in missing)]
+    lo = 0.0 if unseen_slots or unseen_edges else max(0.0, 1 - fsum(1 - l for l, _ in intervals))
+    hi = min(u for _, u in intervals)
+    return from_event_interval(
+        model,
+        [lo, hi],
+        {
+            "method": "view_union",
+            "alpha": alpha,
+            "stratum_sizes": sizes,
+            "view_intervals": intervals,
+            "unseen_slots": unseen_slots,
+            "unseen_edges": unseen_edges,
+        },
+    )
+
+
 def from_histograms(model, omissions, hist, alpha):
     alpha = probability(alpha, "alpha", strict=True)
-    c = len(positions(model, omissions))
-    a = weights(c)
+    selected = positions(model, omissions)
+    c = len(selected)
     if not isinstance(hist, list) or len(hist) != c:
-        raise ValueError("one histogram per omitted position required")
+        raise ValueError("one histogram per omission mask required")
+    if not separated(selected):
+        return _visible_bounds(model, selected, hist, alpha)
+    a = weights(c)
     means, sizes = [], []
     for h in hist:
         if not isinstance(h, list) or len(h) != c:

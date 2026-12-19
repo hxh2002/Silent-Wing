@@ -1,6 +1,6 @@
 # Identifiability from local observations
 
-[简体中文](PROOFS.zh-CN.md) · [Experiments](README.md) · [Reference](../examples/README.md)
+[简体中文](PROOFS.zh-CN.md) · [Experiments](README.md) · [Reference](../examples/README.md) · [Multiple omissions](MASKS.md)
 
 ## 1. Model and score
 

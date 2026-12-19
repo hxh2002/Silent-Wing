@@ -2,10 +2,10 @@
 
 from dataclasses import asdict, dataclass
 from functools import lru_cache
-from math import exp, fsum, log1p, pi, sqrt
+from math import exp, fsum, log1p, pi, sqrt, tanh
 
 import numpy as np
-from scipy.special import betainc, betaincinv, expit
+from scipy.special import betaincc, betaincinv
 
 from .model import Mission, integer, probability
 
@@ -14,7 +14,9 @@ def _tail(m, margin):
     # P(log F(2m,2m) >= margin). For nonpositive margins a trivial bound is safe.
     if margin <= 0:
         return 1.0
-    return float(betainc(m, m, expit(-margin)))
+    # If B ~ Beta(m,m), (2B-1)^2 ~ Beta(1/2,m). This avoids evaluating
+    # the symmetric beta CDF near 1/2 with two very large shape parameters.
+    return 0.5 * float(betaincc(0.5, m, tanh(margin / 2) ** 2))
 
 
 @dataclass(frozen=True)

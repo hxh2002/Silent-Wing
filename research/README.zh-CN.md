@@ -2,6 +2,16 @@
 
 [Silent-Wing](../README.zh-CN.md) · [English](README.md) · [模型与证明](PROOFS.zh-CN.md)
 
+## 每份缺多个时隙
+
+[推导与技术背景](MASKS.zh-CN.md) · [复算脚本](multislot.py) · [核验结果](results/multislot.json)
+
+| 要检验的结论 | 对照 |
+|---|---|
+| 局部分布相同，整段判定相反 | [通过](../examples/matched-pass.json) 与 [失败](../examples/matched-fail.json) |
+| 每份缺两槽，极限最坏差值相差 16 倍 | [紧邻](results/blocks.report.json) 与 [间隔](results/spaced.report.json) |
+| 逐槽覆盖次数也相同，仍有指数级比值 | [链式](results/chain.report.json) 与 [三角形](results/triangle.report.json) |
+
 ## 局部观测会遗漏多少信息？
 
 16 个时隙的信号增量在 0.0005 和 0.005 之间交替，背景方差位于标称功率上下 3 dB 范围内。两种方案各提供八份 15 槽的总体联合分布，每份分别缺少一个位置。
@@ -36,7 +46,8 @@ python -m pip install ".[plots]"
 python -m unittest discover -s tests
 python research/validate.py
 python research/benchmark.py
+python research/multislot.py
 python research/plot.py
 ```
 
-第一条命令仅用标准库复核 36 份离散证书。验证脚本求解 462 组小规模线性规划。基准脚本重新生成示例 CSV 和报告。绘图需要 Matplotlib。
+第一条命令仅用标准库复核 42 份离散证书。验证脚本求解 462 组原始线性规划及 2,863 组多槽缺失案例。基准脚本重新生成示例 CSV 和报告。绘图需要 Matplotlib。

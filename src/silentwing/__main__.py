@@ -45,7 +45,7 @@ def main():
     parser.add_argument(
         "--background",
         type=Path,
-        help="headerless H0 CSV, partial rows start with an omitted slot ID",
+        help="headerless H0 CSV, partial rows start with the omitted slot IDs",
     )
     parser.add_argument("--out", type=Path, help="new report file, must not exist")
     parser.add_argument(

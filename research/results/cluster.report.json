@@ -67,8 +67,8 @@
     "design": "panels",
     "dimension": 32640,
     "finite": [
-      0.09045023698793031,
-      0.17947372793191274
+      0.09045023698793614,
+      0.1794737279441158
     ],
     "finite_witness": {
       "edges": [
@@ -78,8 +78,8 @@
         7
       ],
       "high_lower": 0.11731324244468498,
-      "low_upper": 0.026863005456754675,
-      "separation": 0.09045023698793031
+      "low_upper": 0.026863005456748835,
+      "separation": 0.09045023698793614
     },
     "independent_omissions": [
       1,
@@ -95,9 +95,9 @@
     "panel_count": 8,
     "quantity": "worst_case_gap",
     "slack_fraction": 0.425,
-    "uniform_slack": 0.06216048548722777
+    "uniform_slack": 0.06216048549943084
   },
   "schema": "silentwing-report-v1",
-  "sha256": "8b5d095c9f99e23ab6de4cf00ad9aabcb966047ad8502b0716f80c493a8ce94f",
-  "version": "0.2.0"
+  "sha256": "b178b3cfb6acb3f0b5b8cda2f98cbadf171c4f2b1a8f2ca5f4f580d8dc611fda",
+  "version": "0.3.0"
 }

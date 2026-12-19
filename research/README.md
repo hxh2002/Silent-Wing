@@ -2,6 +2,16 @@
 
 [Silent-Wing](../README.md) · [简体中文](README.zh-CN.md) · [Model and proofs](PROOFS.md)
 
+## Multiple missing slots
+
+[Background and proofs](MASKS.md) · [Reproduction script](multislot.py) · [Validation results](results/multislot.json)
+
+| Claim | Comparison |
+|---|---|
+| Identical local distributions, opposite verdicts | [Pass](../examples/matched-pass.json) and [fail](../examples/matched-fail.json) |
+| Two omissions per view, 16-fold ratio | [Adjacent](results/blocks.report.json) and [spaced](results/spaced.report.json) |
+| Exponential ratios with identical coverage at every slot | [Chain](results/chain.report.json) and [triangle](results/triangle.report.json) |
+
 ## What do local observations miss?
 
 A 16-slot sequence alternates between signal increments 0.0005 and 0.005. Background variance lies within ±3 dB of nominal power. Each design supplies eight separate 15-slot population distributions, each omitting one position.
@@ -36,7 +46,8 @@ python -m pip install ".[plots]"
 python -m unittest discover -s tests
 python research/validate.py
 python research/benchmark.py
+python research/multislot.py
 python research/plot.py
 ```
 
-The first command checks 36 discrete certificates using only the standard library. Validation solves 462 small linear programs. The benchmark regenerates the synthetic CSVs and reports. Plotting requires Matplotlib.
+The first command checks 42 discrete certificates using only the standard library. Validation solves 462 baseline linear programs and 2,863 multi-slot cases. The benchmark regenerates the synthetic CSVs and reports. Plotting requires Matplotlib.

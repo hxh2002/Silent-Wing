@@ -1,0 +1,255 @@
+{
+  "assumptions": [
+    "public_fixed_signal_in_nominal_noise_units",
+    "conditionally_iid_complex_gaussian_samples",
+    "same_hidden_partition_law_under_both_hypotheses",
+    "independent_loguniform_variances_per_contiguous_block",
+    "exact_population_marginals_for_selected_design"
+  ],
+  "request": {
+    "analysis": "masks",
+    "hi": 1.9952623149688795,
+    "lo": 0.5011872336272722,
+    "m": 100000000,
+    "model": "complex-gaussian/loguniform-path-v1",
+    "omissions": [
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        22,
+        23
+      ]
+    ],
+    "signal": [
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005,
+      0.0005,
+      0.005
+    ]
+  },
+  "request_sha256": "f5eda9e20fa8d8501a2cca55c890cba54c0e61ca179124a9d167b72ec67cc409",
+  "result": {
+    "components": [
+      {
+        "cover_edges": [
+          2
+        ],
+        "mask_ids": [
+          1
+        ],
+        "method": "packing_cover",
+        "normalized": [
+          "1",
+          "1"
+        ],
+        "packing": [
+          1
+        ],
+        "private_edges": []
+      },
+      {
+        "cover_edges": [
+          5
+        ],
+        "mask_ids": [
+          2
+        ],
+        "method": "packing_cover",
+        "normalized": [
+          "1",
+          "1"
+        ],
+        "packing": [
+          1
+        ],
+        "private_edges": []
+      },
+      {
+        "cover_edges": [
+          8
+        ],
+        "mask_ids": [
+          3
+        ],
+        "method": "packing_cover",
+        "normalized": [
+          "1",
+          "1"
+        ],
+        "packing": [
+          1
+        ],
+        "private_edges": []
+      },
+      {
+        "cover_edges": [
+          11
+        ],
+        "mask_ids": [
+          4
+        ],
+        "method": "packing_cover",
+        "normalized": [
+          "1",
+          "1"
+        ],
+        "packing": [
+          1
+        ],
+        "private_edges": []
+      },
+      {
+        "cover_edges": [
+          14
+        ],
+        "mask_ids": [
+          5
+        ],
+        "method": "packing_cover",
+        "normalized": [
+          "1",
+          "1"
+        ],
+        "packing": [
+          1
+        ],
+        "private_edges": []
+      },
+      {
+        "cover_edges": [
+          17
+        ],
+        "mask_ids": [
+          6
+        ],
+        "method": "packing_cover",
+        "normalized": [
+          "1",
+          "1"
+        ],
+        "packing": [
+          1
+        ],
+        "private_edges": []
+      },
+      {
+        "cover_edges": [
+          20
+        ],
+        "mask_ids": [
+          7
+        ],
+        "method": "packing_cover",
+        "normalized": [
+          "1",
+          "1"
+        ],
+        "packing": [
+          1
+        ],
+        "private_edges": []
+      },
+      {
+        "cover_edges": [
+          23
+        ],
+        "mask_ids": [
+          8
+        ],
+        "method": "packing_cover",
+        "normalized": [
+          "1",
+          "1"
+        ],
+        "packing": [
+          1
+        ],
+        "private_edges": []
+      }
+    ],
+    "design": "masks",
+    "dimension": 7548800,
+    "finite": [
+      0.0005756552123909152,
+      0.02425990973336252
+    ],
+    "finite_witness": {
+      "edges": [
+        2,
+        5,
+        8,
+        11,
+        14,
+        17,
+        20,
+        23
+      ],
+      "high_lower": 0.007103061396817129,
+      "low_upper": 0.006527406184426214,
+      "separation": 0.0005756552123909152
+    },
+    "kind": "sharp_limit",
+    "limit": [
+      0.007103061396817129,
+      0.007103061396817129
+    ],
+    "method": "tensor_product",
+    "normalized": [
+      "1/128",
+      "1/128"
+    ],
+    "panel_count": 8,
+    "quantity": "worst_case_gap",
+    "slack_fraction": 0.2,
+    "uniform_slack": 0.01715684833654539
+  },
+  "schema": "silentwing-report-v1",
+  "sha256": "c9291bbedf334d985db4e365017b34a295211bc4c061e4c23c1e32e29f8ad979",
+  "version": "0.3.0"
+}

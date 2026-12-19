@@ -9,10 +9,11 @@ import numpy as np
 
 from .finite import calibrate, energy_array, envelope, event_mask, fixed_upper, from_counts, slack
 from .identification import ambiguity, panels, verify_certificate
+from .masks import complete_masks, masks
 from .model import Mission, probability
 from .partial import from_histograms, histograms
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 MODEL = "complex-gaussian/loguniform-path-v1"
 BASE = {"model", "signal", "m", "lo", "hi", "analysis"}
 OPTIONS = {
@@ -24,8 +25,18 @@ OPTIONS = {
     "counts": {"alpha", "summary"},
     "ambiguity": {"order", "design"},
     "panels": {"omissions"},
+    "masks": {"omissions"},
+    "complete_masks": {"marked", "missing"},
     "partial": {"omissions", "alpha"},
     "partial_counts": {"omissions", "alpha", "summary"},
+}
+
+
+DESIGNS = {
+    "ambiguity": ambiguity,
+    "panels": panels,
+    "masks": masks,
+    "complete_masks": complete_masks,
 }
 
 
@@ -107,7 +118,7 @@ def evaluate(request, background=None):
     mode = request.get("analysis")
     if not isinstance(mode, str) or mode not in OPTIONS:
         raise ValueError("unknown analysis")
-    fields = BASE | OPTIONS[mode] | ({"target"} if mode not in ("ambiguity", "panels") else set())
+    fields = BASE | OPTIONS[mode] | ({"target"} if mode not in DESIGNS else set())
     if set(request) != fields:
         raise ValueError("missing or unexpected fields: " + repr(sorted(fields ^ set(request))))
     if (mode in ("calibrate", "partial")) != (background is not None):
@@ -125,12 +136,11 @@ def evaluate(request, background=None):
             "independent_loguniform_variances_per_contiguous_block",
         ],
     }
-    if mode in ("ambiguity", "panels"):
-        result = (
-            panels(model, request["omissions"])
-            if mode == "panels"
-            else ambiguity(model, request["order"], request["design"])
-        )
+    if mode in DESIGNS:
+        if mode == "ambiguity":
+            result = ambiguity(model, request["order"], request["design"])
+        else:
+            result = DESIGNS[mode](model, **{field: request[field] for field in OPTIONS[mode]})
         header["assumptions"].append("exact_population_marginals_for_selected_design")
     else:
         if mode in ("calibrate", "partial"):
@@ -198,15 +208,15 @@ def evaluate(request, background=None):
     return json.loads(canonical(header))
 
 
-def _same(a, b):
+def _same(a, b, atol):
     if type(a) != type(b):
         return False
     if isinstance(a, float):
-        return isfinite(a) and abs(a - b) <= 1e-12
+        return isfinite(a) and abs(a - b) <= atol
     if isinstance(a, dict):
-        return a.keys() == b.keys() and all(_same(a[x], b[x]) for x in a)
+        return a.keys() == b.keys() and all(_same(a[x], b[x], atol) for x in a)
     if isinstance(a, list):
-        return len(a) == len(b) and all(_same(x, y) for x, y in zip(a, b))
+        return len(a) == len(b) and all(_same(x, y, atol) for x, y in zip(a, b))
     return a == b
 
 
@@ -218,8 +228,17 @@ def verify(report, background=None):
     if report.get("sha256") != digest(payload):
         return False
     expected = evaluate(report["request"], background)
+    # Version 0.2 evaluated symmetric beta tails with two large shape parameters.
+    req = report["request"]
+    legacy = (
+        report.get("version") == "0.2.0"
+        and req["analysis"] not in ("masks", "complete_masks")
+        and all(isinstance(i, int) for i in req.get("omissions", []))
+    )
+    if legacy:
+        expected["version"] = "0.2.0"
     del expected["sha256"]
-    if not _same(payload, expected):
+    if not _same(payload, expected, 1e-10 if legacy else 1e-12):
         return False
     cert = report["result"].get("and_certificate")
     return cert is None or verify_certificate(cert)

@@ -13,7 +13,7 @@ Run commands from the repository root. Copy the closest JSON example and edit it
 | `lo`, `hi` | Positive lower and upper background variance bounds |
 | `m` | Number of conditionally independent complex samples **per slot** |
 | `analysis` | One of the modes below |
-| `target` | Minimum acceptable score in (0, 1). Omit for `ambiguity` and `panels` |
+| `target` | Minimum acceptable score in (0, 1). Omit for all four observation design modes |
 
 Use linear power ratios relative to nominal noise power. Each contiguous background block draws an independent log-uniform variance. Given these variances, samples are independent circular complex Gaussians. The observer knows the fixed signal and the partition law. [Full model](../research/PROOFS.md)
 
@@ -35,19 +35,20 @@ silentwing verify full.report.json --background examples/synthetic.csv
 
 [calibrate request](background.json) · [512 synthetic rows](synthetic.csv)
 
-## One missing slot
+## Incomplete rows
 
-Each row starts with the omitted slot number, followed by the remaining energies in time order. For four slots, `3,1.14,0.72,1.33` contains energies for slots 1, 2 and 4.
+List the $h$ omitted slot numbers in increasing order, then the remaining $T-h$ energies in time order. For six slots, `2,3,1.14,0.72,1.33,0.88` omits slots 2 and 3.
 
-Preselect at least two nonadjacent `omissions` and the row count for each. Use independent tasks from the same population, each exactly once. Include all listed omissions.
+Preselect at least two equal-size masks in `omissions` and the sample size per mask. Slots within a mask may be adjacent or scattered. Use independent tasks from the same population, each once. Include all listed masks.
+
+[One missing slot](partial.json) · [Two missing slots](partial-blocks.json) · [Two-slot CSV](partial-blocks.csv)
 
 ```sh
 silentwing evaluate examples/partial.json --background examples/partial.csv --brief
+silentwing evaluate examples/partial-blocks.json --background examples/partial-blocks.csv --brief
 ```
 
-[partial request](partial.json) · [500 synthetic rows](partial.csv)
-
-`missing_radius` and `sampling_radius` bound the effects of missing data and finite row counts on the event probability.
+For disjoint, non-touching masks, `missing_radius` and `sampling_radius` bound the effects of missing data and finite row counts. For overlapping or touching masks, `method: view_union` combines simultaneous intervals for visible events. Check `unseen_slots` and `unseen_edges` for missing conditions. A missing condition leaves the event lower bound at zero.
 
 ## Compact reports
 
@@ -67,12 +68,18 @@ Compare background laws that agree on each specified population distribution sep
 |---|---|
 | `ambiguity` | `order` slots in [every contiguous window](window15.json) or [every subset](order15.json) |
 | `panels` | Each entry in `omissions` defines a separate distribution missing that slot. Compare [clustered](cluster.json) and [spread](spread.json) positions |
+| `masks` | Each list in `omissions` gives every missing slot in one view. Compare [contiguous](blocks.json) and [scattered](triangle.json) masks |
+| `complete_masks` | Omit any `missing` slots from `marked` and compute the [complete family](complete.json) without enumeration |
+
+`masks` accepts distinct nonempty masks that overlap, scatter or differ in length. Sort each mask and leave at least one observed slot. For `complete_masks`, marked runs must all be singletons or all pairs, with at least one unmarked slot. Both modes require distinct adjacent increments.
 
 `panels` requires at least two slots and unequal adjacent increments. With odd length and every omission included, all profiles are supported.
 
 ```sh
 silentwing evaluate examples/cluster.json --brief
 silentwing evaluate examples/spread.json --brief
+silentwing evaluate examples/triangle.json --brief
+silentwing evaluate examples/complete.json --brief
 ```
 
 ## Read a report
@@ -80,4 +87,19 @@ silentwing evaluate examples/spread.json --brief
 - `optimal_error_sum` measures the minimum sum of false alarm and miss probabilities. `worst_case_gap` bounds the largest score difference between compatible laws and carries no verdict.
 - `finite` covers the requested `m`. `limit` covers the case as `m` grows without bound. Decisions use the unrounded finite interval with a tolerance of `1e-12`.
 - `--brief` rounds the display. `--out` writes full JSON to a new file. `verify` checks its hash and recomputes it. This cannot establish sample independence or model validity.
+- Replay compares floats within `1e-12` (`1e-10` for 0.2.0 reports due to beta-tail rounding). Hashes and decisions must match exactly.
 - Exit codes are `0` for a completed analysis or successful check, `1` for a mismatch and `2` for input errors. Read `result.decision` for the scientific verdict.
+
+
+## Python
+
+```python
+from silentwing import Mission, masks, complete_masks
+
+model = Mission([0.0005, 0.005] * 3, m=100_000_000)
+print(masks(model, [[1, 2], [3, 4], [5, 6]])["normalized"])  # ['1/2', '1/2']
+print(masks(model, [[1, 6], [2, 3], [4, 5]])["normalized"])  # ['2/3', '2/3']
+print(complete_masks(model, [1, 2, 4, 5], 2)["panel_count"])  # 6
+```
+
+`normalized` gives rational bounds on the normalized limiting gap. See `limit` for the actual limiting gap and `finite` for the finite-sample bounds. `sharp_limit` means the limit is exact. `limit_bounds` leaves an unresolved range. The general solver can tighten bounds by linear programming on components of up to nine incident edges. Rank counting stops at 65,536 active states and returns `null` for `dimension` if exceeded. The score bounds still apply. [Methods and limits](../research/MASKS.md)

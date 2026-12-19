@@ -1,6 +1,6 @@
 # 从局部统计到整段评分的可识别性
 
-[English](PROOFS.md) · [复现实验](README.zh-CN.md) · [使用说明](../examples/README.zh-CN.md) · [实现](../src/silentwing/identification.py)
+[English](PROOFS.md) · [复现实验](README.zh-CN.md) · [使用说明](../examples/README.zh-CN.md) · [实现](../src/silentwing/identification.py) · [多槽缺失推广](MASKS.zh-CN.md)
 
 本文中的“已知一个边缘”指该时隙集合上**总体联合分布**已知。两批独立样本恰好得到相近统计量，不能当成总体分布严格相等。下面先解决总体可识别性，再单独处理有限行数、有限槽内样本的误差。
 
