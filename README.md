@@ -34,6 +34,8 @@ Each row below is a separate distribution. Dark cells mark missing slots. Both d
 
 For $q$ copies of this pattern, the ratio of worst limiting gaps is $(4/3)^q$. **Exponential ratios are possible for any fixed number of missing slots per view.** When a fixed fraction of slots is missing, polynomially many views cannot produce an exponential ratio. [Multi-slot results and limits](research/MASKS.md).
 
+**How much history matters?** In the [14-slot example](research/MASKS.md#how-much-memory-does-ambiguity-require), if each sharing decision depends on at most the previous seven, the chain determines the full score. The triangle still allows a gap of at least 0.11498 with $10^8$ samples per slot. With only one step of memory, both designs determine the score.
+
 ## Use your own data
 
 | Available information | Start here |

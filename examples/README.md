@@ -94,12 +94,15 @@ silentwing evaluate examples/complete.json --brief
 ## Python
 
 ```python
-from silentwing import Mission, masks, complete_masks
+from silentwing import Mission, masks, complete_masks, memory_threshold
 
 model = Mission([0.0005, 0.005] * 3, m=100_000_000)
 print(masks(model, [[1, 2], [3, 4], [5, 6]])["normalized"])  # ['1/2', '1/2']
 print(masks(model, [[1, 6], [2, 3], [4, 5]])["normalized"])  # ['2/3', '2/3']
 print(complete_masks(model, [1, 2, 4, 5], 2)["panel_count"])  # 6
+print(memory_threshold(6, [[1, 6], [2, 3], [4, 5]]))  # 2
 ```
+
+`memory_threshold(T, omissions)` returns the first Markov order at which distinct sharing laws can agree on every view. `None` means all orders are identifiable. This diagnostic assumes exact population marginals. It does not estimate memory from samples.
 
 `normalized` gives rational bounds on the normalized limiting gap. See `limit` for the actual limiting gap and `finite` for the finite-sample bounds. `sharp_limit` means the limit is exact. `limit_bounds` leaves an unresolved range. The general solver can tighten bounds by linear programming on components of up to nine incident edges. Rank counting stops at 65,536 active states and returns `null` for `dimension` if exceeded. The score bounds still apply. [Methods and limits](../research/MASKS.md)

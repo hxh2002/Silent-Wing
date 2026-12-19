@@ -9,7 +9,17 @@ from pathlib import Path
 import numpy as np
 from scipy.special import stdtr
 
-from silentwing import Mission, complete_masks, evaluate, masks, panels, slack, summarize, verify
+from silentwing import (
+    Mission,
+    complete_masks,
+    evaluate,
+    masks,
+    memory_threshold,
+    panels,
+    slack,
+    summarize,
+    verify,
+)
 from silentwing.finite import _tail, event_mask
 from silentwing.partial import histograms, weights
 from silentwing.protocol import digest
@@ -75,6 +85,7 @@ class MaskDesigns(unittest.TestCase):
                 t = q * (3 * h + 1)
                 m = model(t)
                 data = []
+                orders = []
                 for arrangement in (
                     "A" * h + "B" * h + "C" * h,
                     "A" * (h - 1) + "B" * h + "C" * h + "A",
@@ -89,10 +100,33 @@ class MaskDesigns(unittest.TestCase):
                         for letter in "ABC"
                     ]
                     data.append(masks(m, rows))
+                    orders.append(memory_threshold(t, rows))
+                offset = (q - 1) * (3 * h + 1)
+                self.assertEqual(orders, [offset + h, offset if q > 1 else h])
                 a, b = data
                 self.assertEqual(a["dimension"], b["dimension"])
                 self.assertEqual(a["normalized"], [str(2 * Q(1, 4) ** q)] * 2)
                 self.assertEqual(b["normalized"], [str(2 * Q(1, 3) ** q)] * 2)
+
+    def test_memory_threshold(self):
+        self.assertIsNone(memory_threshold(3, [[1], [2], [3]]))
+        self.assertEqual(memory_threshold(4, [[1], [2], [3]]), 2)
+        self.assertEqual(memory_threshold(4, [[1, 2], [2, 3], [2, 4]]), 0)
+        self.assertEqual(memory_threshold(6, [[1, 6], [2, 3], [4, 5]]), 2)
+        with self.assertRaises(ValueError):
+            memory_threshold(4, [[2, 1]])
+
+    def test_memory_against_even_endpoint_sets(self):
+        t = 4
+        masks_ = [set(c) for h in range(1, t) for c in combinations(range(1, t + 1), h)]
+        even = [c for h in (2, 4) for c in combinations(range(1, t + 1), h)]
+        for k in range(1, len(masks_) + 1):
+            for rows in combinations(masks_, k):
+                expected = min(
+                    (c[-1] - c[0] - 1 for c in even if all(r.intersection(c) for r in rows)),
+                    default=None,
+                )
+                self.assertEqual(memory_threshold(t, [sorted(r) for r in rows]), expected)
 
     def test_lp_and_large_enclosure(self):
         a = masks(model(6), [[1, 4], [2, 5], [3, 6]])

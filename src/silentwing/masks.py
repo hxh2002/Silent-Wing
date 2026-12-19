@@ -1,5 +1,6 @@
 """Observation designs specified by the slots missing from each marginal."""
 
+from collections import Counter, deque
 from fractions import Fraction as Q
 from math import comb, prod
 
@@ -10,9 +11,64 @@ from .model import integer, vector
 
 def _slots(T, values):
     row = tuple(integer(x, "slot") for x in vector(values, "slots"))
-    if not row or row != tuple(sorted(set(row))) or row[-1] > T:
+    if not row or any(a >= b for a, b in zip(row, row[1:])) or row[-1] > T:
         raise ValueError("expected nonempty, strictly increasing slot numbers in 1..T")
     return row
+
+
+def _rows(T, omissions):
+    rows = [_slots(T, row) for row in vector(omissions, "omissions")]
+    if not rows or len(rows) != len(set(rows)) or any(len(row) == T for row in rows):
+        raise ValueError("use distinct masks, with at least one observed slot per mask")
+    return rows
+
+
+def memory_threshold(T, omissions):
+    """First Markov order allowing distinct compatible edge laws, or None.
+
+    Transitions can vary over time. Order zero means independent edge flags.
+    """
+    T = integer(T, "T", 2)
+    rows = _rows(T, omissions)
+    incident = [[] for _ in range(T + 1)]
+    for j, row in enumerate(rows):
+        for i in row:
+            incident[i].append(j)
+    active = [deque() for _ in rows]
+    forced = Counter()
+    missing = len(rows)
+
+    def update(slot, add):
+        nonlocal missing
+        for j in incident[slot]:
+            hits = active[j]
+            if len(hits) == 1:
+                forced[hits[0]] -= 1
+                if not forced[hits[0]]:
+                    del forced[hits[0]]
+            if add:
+                missing -= int(not hits)
+                hits.append(slot)
+            else:
+                hits.popleft()
+                missing += int(not hits)
+            if len(hits) == 1:
+                forced[hits[0]] += 1
+
+    left, best = 1, None
+    for right in range(1, T + 1):
+        update(right, True)
+        while not missing:
+            length = right - left + 1
+            # An odd interval needs one removable slot to form an even hit set.
+            if length % 2 and len(forced) == length:
+                break
+            order = length - 2
+            if best is None or order < best:
+                best = order
+            update(left, False)
+            left += 1
+    return best
 
 
 def _changing(model):
@@ -257,9 +313,7 @@ def masks(model, omissions):
     """One sorted list of missing slots per marginal. Lists may overlap."""
     _changing(model)
     T = model.T
-    rows = [_slots(T, row) for row in vector(omissions, "omissions")]
-    if not rows or len(rows) != len(set(rows)) or any(len(row) == T for row in rows):
-        raise ValueError("use distinct masks, with at least one observed slot per mask")
+    rows = _rows(T, omissions)
     rank = _rank(T, rows)
     if rank == 1 << (T - 1) or (T % 2 and sum(len(r) == 1 for r in rows) == T):
         return _report(model, "masks", len(rows), 1 << (T - 1), Q(0), Q(0), "full_rank")

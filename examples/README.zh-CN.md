@@ -94,12 +94,15 @@ silentwing evaluate examples/complete.json --brief
 ## Python
 
 ```python
-from silentwing import Mission, masks, complete_masks
+from silentwing import Mission, masks, complete_masks, memory_threshold
 
 model = Mission([0.0005, 0.005] * 3, m=100_000_000)
 print(masks(model, [[1, 2], [3, 4], [5, 6]])["normalized"])  # ['1/2', '1/2']
 print(masks(model, [[1, 6], [2, 3], [4, 5]])["normalized"])  # ['2/3', '2/3']
 print(complete_masks(model, [1, 2, 4, 5], 2)["panel_count"])  # 6
+print(memory_threshold(6, [[1, 6], [2, 3], [4, 5]]))  # 2
 ```
+
+`memory_threshold(T, omissions)` 返回首次允许两个不同分段律在每份局部分布上完全相同的马尔可夫阶数。`None` 表示任意阶数都可识别。此诊断假设局部总体边缘已知，无法从样本估计记忆阶数。
 
 `normalized` 是归一化极限宽度的有理数上下界。实际极限宽度见 `limit`，有限样本界见 `finite`。`sharp_limit` 表示极限精确，`limit_bounds` 表示上下界仍有差距。一般缺失方案按分量求解，至多 9 条相关边的小分量可用线性规划收紧。秩计数超过 65,536 个活跃状态时，`dimension` 返回 `null`，评分仍有效。[方法与边界](../research/MASKS.zh-CN.md)

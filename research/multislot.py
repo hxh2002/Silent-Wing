@@ -11,7 +11,8 @@ import numpy as np
 from scipy.linalg import qr
 from validate import gap_lp, partitions
 
-from silentwing import Mission, complete_masks, evaluate, masks, summarize, verify
+from silentwing import Mission, complete_masks, evaluate, masks, memory_threshold, summarize, verify
+from silentwing.identification import _witness_lower
 
 ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT / "examples"
@@ -30,8 +31,18 @@ def direct(labels, rows):
         patterns = changed @ (1 << np.arange(len(kept) - 1))
         projected.extend(patterns == j for j in np.unique(patterns))
     mat = np.unique(np.array(projected, dtype=float), axis=0)
-    _, r, indices = qr(mat.T, mode="economic", pivoting=True)
+    basis, r, indices = qr(mat.T, mode="economic", pivoting=True)
     rank = int((np.abs(np.diag(r)) > 1e-9).sum())
+    # Test every consecutive all-redraw event in the projected row space.
+    i, j = np.triu_indices(labels.shape[1], 1)
+    events = (labels[:, j] - labels[:, i] == j - i).astype(float)
+    q = basis[:, :rank]
+    coeff = np.einsum("ir,ij->rj", q, events)
+    residual = events - np.einsum("ir,rj->ij", q, coeff)
+    assert np.isfinite(residual).all()
+    hidden = np.max(np.abs(residual), axis=0) > 1e-8
+    order = min((j - i - 1)[hidden], default=None)
+    assert memory_threshold(labels.shape[1], rows) == order, (order, rows)
     target = (labels[:, -1] == labels.shape[1] - 1).astype(float)
     return rank, gap_lp(mat[indices[:rank]], target)
 
@@ -123,6 +134,33 @@ def scales():
     return rows
 
 
+def project(law, omit, t):
+    counts = Counter()
+    for edges, n in law.items():
+        labels = [0]
+        for j in range(1, t):
+            labels.append(labels[-1] + int(j not in edges))
+        kept = [x for i, x in enumerate(labels, 1) if i not in omit]
+        counts[tuple(x == y for x, y in zip(kept, kept[1:]))] += n
+    return counts
+
+
+def memory_example():
+    a, b = request("chain"), request("triangle")
+    t = len(b["signal"])
+    chain, triangle = [memory_threshold(t, r["omissions"]) for r in (a, b)]
+    edges = [3, 6, 7, 10]
+    assert chain == 9 and triangle == edges[-1] - edges[0] == 7
+    laws = [{}, {}]
+    for n in range(len(edges) + 1):
+        laws[n % 2].update({s: 1 for s in combinations(edges, n)})
+    assert all(project(laws[0], row, t) == project(laws[1], row, t) for row in b["omissions"])
+    model = Mission(b["signal"], b["m"], b["lo"], b["hi"])
+    witness = _witness_lower(model, None, edges)
+    assert witness["separation"] > 0.11498
+    return {"chain_order": chain, "triangle_order": triangle, "edges": edges, **witness}
+
+
 def decision_flip():
     # Compare exact restricted partition frequencies, before rounding model weights.
     out = []
@@ -135,18 +173,8 @@ def decision_flip():
         req.update(analysis="mixture", signal=signal, m=m, target=target)
         laws = [{(): units - 1, (1, 3, 5): 1}, {(): units - 3, (1,): 1, (3,): 1, (5,): 1}]
 
-        def project(law, omit):
-            counts = Counter()
-            for edges, n in law.items():
-                labels = [0]
-                for j in range(1, 6):
-                    labels.append(labels[-1] + int(j not in edges))
-                kept = [x for i, x in enumerate(labels, 1) if i not in omit]
-                counts[tuple(x == y for x, y in zip(kept, kept[1:]))] += n
-            return counts
-
         masks6 = [[1, 6], [2, 3], [4, 5]]
-        assert all(project(laws[0], mask) == project(laws[1], mask) for mask in masks6)
+        assert all(project(laws[0], mask, 6) == project(laws[1], mask, 6) for mask in masks6)
         bounds = []
         for label, law in zip(("pass", "fail"), laws):
             req["components"] = [
@@ -202,7 +230,12 @@ if __name__ == "__main__":
     print([(r["T"], r["ratio"]) for r in rows])
     (OUT / "multislot.json").write_text(
         json.dumps(
-            {"validation": summary, "decision_flip": decision_flip(), "fixed_fraction": rows},
+            {
+                "validation": summary,
+                "memory": memory_example(),
+                "decision_flip": decision_flip(),
+                "fixed_fraction": rows,
+            },
             indent=2,
         )
         + "\n"

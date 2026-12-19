@@ -13,6 +13,19 @@
     },
     "max_error": 8.881784197001252e-16
   },
+  "memory": {
+    "chain_order": 9,
+    "triangle_order": 7,
+    "edges": [
+      3,
+      6,
+      7,
+      10
+    ],
+    "low_upper": 0.0032637030922139476,
+    "high_lower": 0.11824762053911138,
+    "separation": 0.11498391744689743
+  },
   "decision_flip": [
     {
       "m": 50000,

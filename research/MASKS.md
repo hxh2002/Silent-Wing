@@ -119,6 +119,28 @@ $$
 
 The ratio is $(4/3)^q$. Both absolute widths shrink. With $h=2,q=2$ both ranks are 6,734 and the normalized gaps are [1/8](results/chain.report.json) and [2/9](results/triangle.report.json).
 
+### How much memory does ambiguity require?
+
+Suppose the conditional law of each sharing flag $X_i$ depends only on the previous $r$ flags. Transitions can vary over time. Order zero means independent flags. The memory bound concerns **sharing flags**. Observed energies can have longer memory.
+
+Let $E$ range over even-cardinality sets of slots meeting every mask $M_j$. Define
+
+$$
+r_*=\min_E(\max E-\min E-1),\qquad \min\varnothing=+\infty .
+$$
+
+**Sharp threshold.** Among laws of order at most $r$, exact local distributions identify the full flag law for every member of the class if and only if $r<r_*$. With unequal adjacent increments and $G>0$, the same criterion holds for the limiting score.
+
+**Proof.** If $r<r_*$, every monomial on any $r+1$ consecutive edges is visible. Otherwise its endpoints would give an even hitting set of span at most $r+1$. Thus every joint law of $r+1$ consecutive flags is known. Conditioning recovers the chain successively on all histories of positive probability. For a shorter path we recover the entire law directly.
+
+Conversely, take a minimizing $E$. Pair its slots in order and let $B$ contain the edges between each pair. Fix all other flags to zero and compare the uniform even and odd parity laws on $B$. Their only differing monomial is $x_B$, hidden because $\partial B=E$. All random flags lie within $r_*+1$ consecutive edges, so both laws have order at most $r_*$. The limiting scores differ by $G\,2^{1-|B|}$.
+
+`memory_threshold(T, omissions)` scans the slots and mask entries in linear time. An interval must hit every mask. An even-length interval then works as is. An odd one must also contain a slot that is no mask's only hit in the interval. Removing that slot suffices. Feasibility persists under enlargement, so a sliding window finds the shortest interval. The function returns `None` if none exists.
+
+**Example with 14 slots.** Both designs have rank 6,734. The shortest feasible intervals are $[2,12]$ for the chain and $[3,11]$ for the triangle. Each has a removable slot, giving thresholds 9 and 7. At order at most 7, the chain identifies the score for any $m$. In the triangle choose $B=\{3,6,7,10\}$. Each mask hits exactly one of the endpoints $\{3,4,6,8,10,11\}$. The scores differ by $G/8$ in the limit and by [at least 0.11498](results/multislot.json) with $10^8$ samples per slot. At order at most one, both designs identify the full law.
+
+In general let $q\ge2$ and $a=(q-1)(3h+1)$. The shortest hitting interval starts at slot $h$ of the first unit and ends at slot $2h+1$ of the last unit for the chain. For the triangle the corresponding positions are $2h-1$ and $2h$. A shorter interval misses a letter in the first or last unit. If the length is odd, remove a shared separator. Thus $r_*^{\rm chain}=a+h$ and $r_*^{\rm triangle}=a$. **For any fixed memory bound, both designs eventually identify the full law.** The exponential ratio quantifies risk when long-range dependence is allowed.
+
 ## 5. A fixed missing fraction requires a different budget
 
 **Necessity.** Every mask omits at least $h\ge2$ slots of any shape. Among $n=\lfloor T/2\rfloor$ disjoint odd edges, each mask touches at least $b=\lfloor h/2\rfloor$ pairs. Selecting $r$ pairs uniformly hits every mask with positive probability if
@@ -174,6 +196,12 @@ $$
 
 If any condition is never observed, keep the upper bound and set the lower bound to zero. This conservative mode can yield an uninformative interval. Both modes require independent tasks from the same population with masks and group sizes fixed in advance.
 
-[Independent checks](multislot.py) match actual projected partition distributions. The 2,863 small cases include every equal-size multi-slot family at lengths 3–5, every equal-length interval family at lengths 6–8, seeded mixed examples and complete families. They check rank and limiting width, leaving physical model validation to measurement.
+[Independent checks](multislot.py) match actual projected partition distributions. The 2,863 small cases include every equal-size multi-slot family at lengths 3–5, every equal-length interval family at lengths 6–8, seeded mixed examples and complete families. They check rank, limiting width and the first window whose all-redraw probability is undetermined. The latter event contains every monomial on that window with a nonzero coefficient, providing a separate check of the memory threshold.
 
-The analysis builds on interval packing, [approximate inclusion-exclusion](https://research.ibm.com/publications/approximate-inclusion-exclusion) and [population recovery](https://proceedings.mlr.press/v65/polyanskiy17a.html). The research contributions studied here are the path endpoint constraints, the product theorem, the matched-coverage construction and the view-count boundary. These model-based results have not undergone independent peer review.
+## 7. Relation to prior work
+
+* [Feng et al.](https://www.mdpi.com/2079-9292/15/20/4852) calibrate a divergence budget using idle samples. [Berrett and Samworth](https://arxiv.org/abs/2205.08627) study compatibility of incomplete observations. Here even perfectly compatible local laws can leave the full detection score undetermined.
+* [Approximate inclusion-exclusion](https://research.ibm.com/publications/approximate-inclusion-exclusion) and [symmetric indistinguishability](https://arxiv.org/abs/2605.13771) provide precedents for polynomial approximation and Hahn expansions. [Gao and Gao](https://arxiv.org/abs/2612.23797) count adaptive intersection queries. Here one view supplies all moments visible through its retained slots. The cost counts distinct views.
+* [Population recovery](https://proceedings.mlr.press/v65/polyanskiy17a.html) studies distribution estimation with random observation errors. Here the design specifies omissions. Their arrangement determines the worst score gap and the first Markov order allowing ambiguity.
+
+The new results proposed here concern the path constraints, matched-coverage separations, memory threshold and view budget. They are model-based, with no independent peer review or validation on radio hardware.
