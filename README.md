@@ -1,52 +1,80 @@
-# Silent-Wing
+# Silent-Wing · Evaluating wireless covert communication
 
-**English** · [简体中文](README.zh-CN.md) · [Usage](examples/README.md) · [Experiments](research/README.md) · [Proofs](research/PROOFS.md)
+**English** · [简体中文](README.zh-CN.md) · [User guide](examples/README.md) · [Experiments](research/README.md) · [Proofs](research/PROOFS.md)
 
-**If every slot appears twice, can two models still give opposite verdicts on the full sequence?**
+A wireless sensor occasionally sends a message to a base station. Even if the message is encrypted, someone nearby may still notice **that the sensor transmitted**. Covert communication asks how to make the transmission itself hard to detect.
 
-In covert communications, some evaluations [average detection errors across slots](https://www.mdpi.com/2079-9292/15/11/2481). Others let an observer [analyze multiple slots jointly](https://doi.org/10.1109/TWC.2025.3576095).
+**Silent-Wing is a Python tool for assessing how easily an observer could detect a wireless transmission.** Give it the planned signal power over time and what you know about the background noise. It bounds how accurately an observer could tell whether the sensor transmitted. Before collecting data, you can also compare recording plans to see which leaves less uncertainty.
 
-The distinction matters when neighboring slots share background power. Even perfectly measured windows can leave open which changes occur **together**. Silent-Wing bounds how much that uncertainty can change the full-sequence score and reports `inconclusive` when the evidence is insufficient.
+## Why can a short recording be misleading?
 
-## Reproduce opposite verdicts
+Suppose the signal alternates between weak and strong. A single rise in received power could just be a change in background noise. If the background stays steady across two readings, the difference between them can reveal the signal.
 
-Install with `python -m pip install .` from the repository root using Python 3.9+, then run
+Some studies [average detection errors across time slots](https://www.mdpi.com/2079-9292/15/11/2481). Others let the observer [make one decision after listening to the entire transmission](https://doi.org/10.1109/TWC.2025.3576095). We study the second case, with a practical complication. **The observer can listen the whole time, but the person evaluating the system may have only fragments of background recordings.** Are those fragments enough?
+
+## An example with room for four of six readings
+
+Divide each recording into six short periods called **slots**. Record the background repeatedly while the sensor is silent. Each time, keep four slots according to one row below. The rows come from different trials, so we cannot stitch them into one complete recording.
+
+| Slots kept | Pair 1–2 | Pair 3–4 | Pair 5–6 |
+|---|:---:|:---:|:---:|
+| 1, 2, 3, 6 | **1　2** | 3　— | —　6 |
+| 2, 3, 4, 5 | —　2 | **3　4** | 5　— |
+| 1, 4, 5, 6 | 1　— | —　4 | **5　6** |
+
+Every slot appears twice. The bold numbers show that each row contains just one complete pair. Call a pair *steady* if its two slots have the same underlying noise power. Individual readings can still fluctuate. Consider two environments.
+
+- **In A**, all three pairs are steady one third of the time. Otherwise none are steady.
+- **In B**, exactly one pair is steady each time, with each pair equally likely.
+
+Pick any pair. It is steady one third of the time in either environment. In this model, even the four readings in each row follow exactly the same joint distribution in A and B. Yet B always gives the observer a steady pair to compare. A gives the observer none two thirds of the time.
+
+**That difference changes the verdict.** Suppose transmission and silence are equally likely. We set a goal that even the best observer should be correct at most 75% of the time. Evaluating the same signal under each complete background model gives these bounds.
+
+| Environment | Best accuracy after observing all six slots | Verdict |
+|---|---:|---|
+| [A](examples/matched-pass.json) | Below 74% | Pass |
+| [B](examples/matched-fail.json) | Above 93% | Fail |
+
+An evaluation that assumes A when the actual environment is B would approve a transmission that is easy to detect. The stored fragments cannot rule out that mistake.
+
+## Can we tell A and B apart with the same storage?
+
+Repeating the original recording plan can never distinguish A from B. Try keeping two complete pairs each time. The three choices are `1 2 3 4`, `1 2 5 6` and `3 4 5 6`. Every slot still appears twice.
+
+Now we can ask **whether the first two pairs are ever steady together**. That happens one third of the time in A and never in B. Repeated measurements of the first four slots can distinguish these environments statistically. [Why those four slots suffice](research/MASKS.md#six-slots-opposite-verdicts)
+
+## Run the example
+
+With Python 3.9 or later installed, open a terminal in the project folder and run
 
 ```sh
+python -m pip install .
 silentwing evaluate examples/matched-pass.json --brief
 silentwing evaluate examples/matched-fail.json --brief
 ```
 
-Three four-slot views of a six-slot task omit {1,6}, {2,3} and {4,5} respectively. The two background models give **identical joint distributions on each view**. Evaluating each complete model yields the following bounds.
+```text
+pass  finite=[0.524728, 0.664641]  target=0.5
+fail  finite=[0.000000, 0.139913]  target=0.5
+```
 
-| Background law | Full-sequence score | Target 0.50 |
-|---|---:|---|
-| Each pair shares with probability 1/3, all three together | [0.52472, 0.66465] | `pass` |
-| Exactly one randomly chosen pair shares | [0, 0.13992] | `fail` |
+The **covertness score** adds the probability of a false alarm during silence to the probability of missing a transmission, minimized over all observers. A score near 1 means detection is hard. With equally likely transmission and silence, best accuracy is 1 minus half the score. A minimum score of `target=0.5` therefore caps accuracy at 75%.
 
-The score is the minimum sum of false alarm and miss probabilities. Higher means harder to detect. Each slot has 50,000 conditionally independent complex samples. Collecting more independent rows of the same three views cannot resolve the ambiguity. [See the construction and assumptions](research/MASKS.md).
-
-## Which observations should you keep?
-
-Each row below is a separate distribution. Dark cells mark missing slots. Both designs have the same number of distributions, dimension, observation rank and coverage at every slot. Changing which slots disappear together changes the worst possible gap in the full-sequence score.
-
-![Chain and triangle omissions with identical slot coverage, and the limiting gap ratio across copies](research/results/masks.png)
-
-For $q$ copies of this pattern, the ratio of worst limiting gaps is $(4/3)^q$. **Exponential ratios are possible for any fixed number of missing slots per view.** When a fixed fraction of slots is missing, polynomially many views cannot produce an exponential ratio. [Multi-slot results and limits](research/MASKS.md).
-
-**How much history matters?** In the [14-slot example](research/MASKS.md#how-much-memory-does-ambiguity-require), if each sharing decision depends on at most the previous seven, the chain determines the full score. The triangle still allows a gap of at least 0.11498 with $10^8$ samples per slot. With only one step of memory, both designs determine the score.
+`finite` gives lower and upper bounds on the score. An interval above the target passes, one below fails, and insufficient evidence yields `inconclusive`. The two files specify the complete models for A and B. These [bounds](research/MASKS.md) assume 50,000 samples per slot and have yet to be validated on radio hardware.
 
 ## Use your own data
 
-| Available information | Start here |
+| Goal | Start here |
 |---|---|
-| Known background law | [Edit a JSON request](examples/README.md#request) |
-| Independent background measurements | [Full rows](examples/README.md#full-rows) · [Incomplete rows](examples/README.md#incomplete-rows) |
-| Only local distributions or a sampling plan | [Compare omission patterns](examples/README.md#local-distributions) |
+| Compare recording plans before collecting data | [Compare which slots to keep](examples/README.md#local-distributions) |
+| Assess a planned transmission using measurements taken during silence | [Full recordings](examples/README.md#full-rows) · [Incomplete recordings](examples/README.md#incomplete-rows) |
+| Calculate a score from a known model of background changes | [Set model parameters](examples/README.md#request) |
 
-```sh
-silentwing evaluate examples/spaced.json --brief --out spaced.report.json
-silentwing verify spaced.report.json
-```
+## How far does this finding extend?
 
-[Python API](examples/README.md#python) · [Reproduction](research/README.md) · [MIT](LICENSE)
+In [a longer example](research/README.md), two plans store the same amount of data and cover every slot equally often. Yet the worst-case range of possible scores is **about 315 times as wide** under one plan as under the other. This measures uncertainty in the evaluation. It does not mean the transmission is 315 times harder to detect.
+
+We proved that this ratio can grow exponentially with the length of the transmission for any fixed number of missing slots per recording. The picture changes when a fixed fraction of slots is missing or when background changes depend on only a short history. [General results and assumptions](research/MASKS.md)
+
+[Python API](examples/README.md#python) · [Reproduce the results](research/README.md) · [MIT license](LICENSE)

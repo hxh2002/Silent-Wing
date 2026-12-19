@@ -1,8 +1,24 @@
-# Input and output
+# Evaluate a wireless transmission with Silent-Wing
 
 [Silent-Wing](../README.md) · [简体中文](README.zh-CN.md)
 
-Run commands from the repository root. Copy the closest JSON example and edit its values. Use one-based slot numbers throughout.
+Run `python -m pip install .` in the project folder and use that folder for all commands below. Each JSON file describes one evaluation, including signal strength, background noise and the goal. To try your own setup, copy the closest example and edit its values.
+
+## Read your first result
+
+Start with [three short periods of time](uncertain.json), called slots.
+
+```sh
+silentwing evaluate examples/uncertain.json --brief
+```
+
+```text
+inconclusive  finite=[0.962780, 1.000000]  target=0.99
+```
+
+Higher scores mean the transmission is harder to detect. We want a score of at least 0.99. The tool can only place the score between 0.962780 and 1. The target falls inside that range, so the verdict is inconclusive. Changing the target to 0.95 in this example puts the entire interval above it, giving a pass.
+
+If you know how the background changes, enter the model parameters below. For measurements taken during silence, prepare [full rows](#full-rows) or [incomplete rows](#incomplete-rows). If you are deciding which slots to save, [compare recording plans](#local-distributions).
 
 ## Request
 
@@ -26,7 +42,9 @@ Use linear power ratios relative to nominal noise power. Each contiguous backgro
 
 ## Full rows
 
-Use a headerless CSV. Each row is one independent background task with one positive mean energy per slot. Fix the parameters before sampling. `alpha=0.05` requests a 95% interval for one analysis.
+While the device is silent, repeatedly record a period as long as the planned transmission. Save a CSV without a header. Each row is an independent trial. Each column holds the positive mean energy for one slot. For a 16-column row, supply 16 entries in `signal`. The number of samples averaged in each cell is `m`, separate from the number of rows.
+
+Fix the parameters before sampling. `alpha=0.05` requests a 95% interval for one analysis. The first command saves a report under a new filename. The second recomputes it from the same data.
 
 ```sh
 silentwing evaluate examples/background.json --background examples/synthetic.csv --brief --out full.report.json
@@ -62,7 +80,9 @@ silentwing verify hist.report.json
 
 ## Local distributions
 
-Compare background laws that agree on each specified population distribution separately. If task IDs let you reconstruct the full sequence, use full rows.
+Use this mode to compare recording plans. Imagine knowing the exact distribution of all readings within each type of fragment. Different backgrounds might still explain all those fragments. The `worst_case_gap` tells you how far apart the resulting full-sequence scores could be. A smaller gap means the plan leaves less uncertainty.
+
+For example, a list `[1, 6]` inside `omissions` means slots 1 and 6 are missing together. Slot numbers start at 1. If trial IDs let you reconstruct the whole sequence, use [full rows](#full-rows).
 
 | Mode | Observation design |
 |---|---|

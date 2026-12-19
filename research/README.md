@@ -2,7 +2,35 @@
 
 [Silent-Wing](../README.md) · [简体中文](README.zh-CN.md) · [Model and proofs](PROOFS.md)
 
-## Multiple missing slots
+## Which four slots should we keep?
+
+In the [opening example](../README.md), changing which four slots we keep distinguishes A from B. What if other backgrounds are possible too? How much uncertainty about the full score can the recordings leave?
+
+Take all backgrounds consistent with the same local observations and subtract the lowest possible score from the highest. The largest such difference over all possible local distributions is the **worst-case gap**. A smaller gap means that the fragments pin down the score more tightly.
+
+![The left panel shows which slots go missing. The right panel compares worst-case gaps as the pattern repeats.](results/masks.png)
+
+Start on the left. Dark cells are missing. The triangle at the bottom is the original recording plan. The chain at the top keeps two complete pairs each time. The plans match in number and length of recordings, coverage of each slot and number of independent statistical constraints. We call that last count the **rank**.
+
+The right panel compares the limits as samples per slot grow without bound. Repeat the six-slot pattern $q$ times, adding a slot after each copy that is always kept. Each recording omits two slots in just one copy. The triangle's worst-case gap divided by the chain's is $(4/3)^q$. At 20 copies the ratio is about 315. Both gaps shrink in absolute terms.
+
+## Try it with 14 slots
+
+After installing the tool, run the two-copy example from the project folder.
+
+```sh
+silentwing evaluate examples/chain.json --brief
+silentwing evaluate examples/triangle.json --brief
+```
+
+| Plan | Bounds on the gap at 100 million samples per slot | Limiting gap |
+|---|---:|---:|
+| [Chain](results/chain.report.json) | [0.11498, 0.12859] | 0.11825 |
+| [Triangle](results/triangle.report.json) | [0.19987, 0.22056] | 0.21022 |
+
+These results allow distant changes in the background to be related. Suppose instead that whether each slot keeps the previous noise power depends on at most the previous seven such choices. Then the chain determines the score exactly, while the triangle still allows a gap of at least 0.11498. If only the last choice matters, both plans determine the score. [How memory changes the result](MASKS.md#how-much-memory-does-ambiguity-require)
+
+## More experiments
 
 [Background and proofs](MASKS.md) · [Reproduction script](multislot.py) · [Validation results](results/multislot.json)
 

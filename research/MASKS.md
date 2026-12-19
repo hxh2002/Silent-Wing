@@ -4,13 +4,15 @@
 
 ## 1. Why a local evaluation can reverse a decision
 
-If windows retain task IDs, a reader can often reconstruct which changes happened together. If each window comes from different tasks, even infinite data may only recover the separate marginal distributions.
+In the [sensor example](../README.md), the observer hears the entire sequence and decides once whether the sensor transmitted. The evaluator wants to know how often even the best observer would make a mistake.
 
-[Averaging detection errors over slots](https://www.mdpi.com/2079-9292/15/11/2481) describes local performance. [Joint detection across slots](https://doi.org/10.1109/TWC.2025.3576095) depends on the full law. The question here is whether perfect knowledge of each available marginal determines the optimal joint error sum.
+If all parts of a recording have a common trial ID, we can reconstruct which changes happened together. If different parts come from different trials, even unlimited data may leave that question open.
+
+Suppose we know exactly how often every combination of readings occurs within each recording pattern. We call this its **joint distribution**. The full score is **identifiable** if every background model consistent with these distributions gives the same score. Otherwise, how far apart can those scores be?
 
 ### Six slots, opposite verdicts
 
-Split the path into pairs (1,2), (3,4), (5,6). Redraw background power between pairs. Each bit says whether the corresponding pair shares its background internally.
+Group the slots into pairs (1,2), (3,4), (5,6). Each pair starts with an independent draw of background power. Write 1 if the second slot keeps that value and 0 if it draws a fresh value. For instance, 100 means only the first pair is steady. The flags may be related even though power draws are independent.
 
 | Law | Distribution of the three bits | Probability of all redraws |
 |---|---|---:|
@@ -18,6 +20,17 @@ Split the path into pairs (1,2), (3,4), (5,6). Redraw background power between p
 | B | 100, 010 and 001 with probability 1/3 each | 0 |
 
 The views omit {1,6}, {2,3} and {4,5}. Each sees exactly one intact pair, which shares with probability 1/3 under either law. The remaining two endpoints have independent backgrounds with the same distribution. This proves equality of the **entire observation law** in every view under each signal hypothesis. Any rule based solely on these marginals must give the same answer for both models.
+
+**What can we learn by keeping the first four slots together?** The recorded energies do not tell us directly which pairs are steady. Subtract the mean background power from each reading, multiply the four differences and average that product over repeated silent trials. Its conditional mean vanishes if either pair draws fresh power internally. It is positive if both pairs are steady.
+
+To see why, let $E_t$ be the mean energy in slot $t$ during silence. Let $u$ and $v$ denote the mean and variance of background power. Given the flags, the product of two centered readings within a pair has expectation $v$ for a steady pair and zero otherwise. The pairs are conditionally independent, so
+
+$$
+\mathbb E\!\left[\prod_{t=1}^{4}(E_t-u)\right]
+=v^2\,\Pr(\text{both of the first two pairs are steady}).
+$$
+
+This gives $v^2/3$ in A and zero in B. It distinguishes these two candidates. Section 2 addresses the broader question of what can be determined across all possible models.
 
 The first row below uses A and B directly. The second mixes each with the same point mass at 000, giving the original law 1% weight. This preserves marginal equality while moving both scores close to 0.99.
 

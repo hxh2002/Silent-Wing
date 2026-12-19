@@ -2,6 +2,12 @@
 
 [简体中文](PROOFS.zh-CN.md) · [Experiments](README.md) · [Reference](../examples/README.md) · [Multiple omissions](MASKS.md)
 
+In the [opening example](../README.md), the observer hears all six slots, but the evaluator can keep only four at a time. Which recording plans determine the full score? When they fall short, how far apart can the possible scores be?
+
+Picture one dot per slot in a row. Join neighboring dots if they share the same background power. A connected run of dots forms a block. We observe the energy at each dot. The links are hidden. Section 2 shows why the two ends of a run are especially informative.
+
+Knowing a marginal means knowing the exact joint distribution on the retained slots. Similar measurements in two samples cannot establish this equality. Section 3 asks what remains unknown with unlimited recordings. Sections 4 and 5 address finite numbers of samples per slot and finite numbers of recordings.
+
 ## 1. Model and score
 
 A hidden binary vector $X$ with arbitrary law $\mu$ partitions $T$ slots. Edge $i$ joins slots $i,i+1$ when $X_i=1$. At a cut, the next block draws an independent variance $U$ with $\log U$ uniform on $[\log L,\log H]$. Write $W=\log(H/L)$.
