@@ -77,4 +77,4 @@ In [a longer example](research/README.md), two plans store the same amount of da
 
 We proved that this ratio can grow exponentially with the length of the transmission for any fixed number of missing slots per recording. The picture changes when a fixed fraction of slots is missing or when background changes depend on only a short history. [General results and assumptions](research/MASKS.md)
 
-[Python API](examples/README.md#python) · [Reproduce the results](research/README.md) · [MIT license](LICENSE)
+[Python API](examples/README.md#python) · [Reproduce the results](research/README.md) · [MITNC-1.0 license](LICENSE)

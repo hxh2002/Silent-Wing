@@ -79,4 +79,4 @@ fail  finite=[0.000000, 0.139913]  target=0.5
 
 我们证明了，每次漏掉的格数固定时，这个比值可以随传输长度呈指数增长。如果每次漏掉固定比例的数据，或噪声变化只受最近几次变化影响，结论也会改变。[查看一般结论与适用条件](research/MASKS.zh-CN.md)
 
-[Python 接口](examples/README.zh-CN.md#python) · [复现与验证](research/README.zh-CN.md) · [MIT 许可证](LICENSE)
+[Python 接口](examples/README.zh-CN.md#python) · [复现与验证](research/README.zh-CN.md) · [MITNC-1.0 许可证](LICENSE)
